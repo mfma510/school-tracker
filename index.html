@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker Persekolahan Anak-anak — Faizal &amp; Hidayah</title>
+  <!-- Fon Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            surface: '#FFFFFF',
+            borderSoft: '#EAE6DF',
+            textMain: '#3F4652',
+            textMuted: '#737A86',
+            hannahBg: '#D4E4D9',
+            hannahText: '#3E634D',
+            haleenaBg: '#E0D9EB',
+            haleenaText: '#574870',
+            haseenaBg: '#F0D8D8',
+            haseenaText: '#7A4747',
+            allBg: '#D5E3EB',
+            allText: '#3D5A6B',
+            butter: '#F5ECCE',
+            butterText: '#705D24',
+            peach: '#F3DDD0',
+            peachText: '#784E38',
+            tealSoft: '#CBE0E0',
+            tealText: '#2F5B5B',
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(63, 70, 82, 0.05)',
+            card: '0 2px 10px -2px rgba(63, 70, 82, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #3F4652;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .transition-smooth {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-slide-right {
+      animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================== HEADER UTAMA ===================== -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-borderSoft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <!-- Baris Atas: Jenama + Tahun + Status Cloud + Peranan -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Tajuk -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-allBg text-allText flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-textMain leading-tight">
+                Tracker Persekolahan Anak-anak
+              </h1>
+              <p class="text-xs text-textMuted">Hannah • Haleena • Haseena</p>
+            </div>
+          </div>
+
+          <!-- Butang Reminder Sisi (Mobile) -->
+          <button onclick="toggleReminderDrawer(true)" class="md:hidden relative p-2.5 rounded-xl bg-butter text-butterText hover:opacity-90 transition-smooth" title="Reminder Kongsi">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span id="mobileReminderBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C97B7B] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+
+        <!-- Kawalan Tahun, Status Firebase, Peranan & Reminder -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Pemilih Tahun -->
+          <div class="flex items-center bg-surface border border-borderSoft rounded-xl p-1 shadow-card">
+            <label for="yearSelect" class="sr-only">Pilih Tahun</label>
+            <select id="yearSelect" onchange="changeYear(this.value)" class="bg-transparent text-sm font-semibold text-textMain pl-2.5 pr-1 py-1 focus:outline-none cursor-pointer">
+            </select>
+            <button onclick="openAddYearModal()" class="ml-1 px-2.5 py-1 rounded-lg bg-tealSoft text-tealText text-xs font-semibold hover:opacity-85 transition-smooth whitespace-nowrap">
+              + Tahun
+            </button>
+          </div>
+
+          <!-- Penunjuk Status Simpanan Awan (Firebase Cloud Sync) -->
+          <button onclick="openCloudSyncModal()" id="syncStatusBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-borderSoft text-xs font-semibold text-textMuted shadow-card hover:bg-cream transition-smooth" title="Tetapan Kod Keluarga &amp; Firebase">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#C4A543]"></span>
+            <span id="syncStatusText" class="whitespace-nowrap">Memulakan...</span>
+          </button>
+
+          <!-- Penukar Peranan Pantas (Faizal / Hidayah) -->
+          <div class="flex items-center bg-surface border border-borderSoft rounded-xl p-1 shadow-card" role="group" aria-label="Pilih Peranan">
+            <button id="roleFaizalBtn" onclick="setRole('Faizal')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-smooth">
+              Faizal
+            </button>
+            <button id="roleHidayahBtn" onclick="setRole('Hidayah')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-smooth">
+              Hidayah
+            </button>
+          </div>
+
+          <!-- Butang Reminder Sisi (Desktop) -->
+          <button onclick="toggleReminderDrawer(true)" class="hidden md:flex items-center gap-1.5 relative px-3 py-2 rounded-xl bg-butter text-butterText text-xs font-semibold hover:opacity-90 transition-smooth shadow-card">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span>Reminder</span>
+            <span id="desktopReminderBadge" class="hidden px-1.5 py-0.5 rounded-full bg-[#C97B7B] text-white text-[10px] font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Penapis Anak & Navigasi Tab -->
+      <div class="mt-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="childFilterBar"></div>
+
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar bg-surface border border-borderSoft p-1 rounded-2xl shadow-card">
+          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
+            Ringkasan
+          </button>
+          <button data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
+            Persiapan Sekolah
+          </button>
+          <button data-tab="fees" onclick="switchTab('fees')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
+            Yuran &amp; Komitmen
+          </button>
+          <button data-tab="reminders" onclick="switchTab('reminders')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
+            Nota &amp; Reminder
+          </button>
+          <button data-tab="profiles" onclick="switchTab('profiles')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
+            Profil &amp; Saiz
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== KANDUNGAN UTAMA ===================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+    <!-- Banner Peranan Aktif & Eksport/Sandaran -->
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-textMuted bg-surface/80 border border-borderSoft rounded-2xl px-4 py-2.5 shadow-card">
+      <div class="flex items-center gap-2">
+        <span id="roleIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-[#8EAEC0]"></span>
+        <span>Peranan aktif: <strong id="roleIndicatorText" class="text-textMain">Faizal</strong> • Tahun: <strong id="activeYearLabel" class="text-textMain">2027</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportCSV()" class="px-2.5 py-1 rounded-lg bg-cream border border-borderSoft text-textMain font-medium hover:bg-allBg/50 transition-smooth">
+          Eksport CSV
+        </button>
+        <button onclick="exportJSON()" class="px-2.5 py-1 rounded-lg bg-cream border border-borderSoft text-textMain font-medium hover:bg-hannahBg/50 transition-smooth">
+          Sandar JSON
+        </button>
+        <label class="px-2.5 py-1 rounded-lg bg-cream border border-borderSoft text-textMain font-medium hover:bg-haleenaBg/50 transition-smooth cursor-pointer">
+          Import JSON
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <section id="tab-dashboard" class="tab-content animate-fade-in space-y-6"></section>
+    <section id="tab-checklist" class="tab-content hidden animate-fade-in space-y-5"></section>
+    <section id="tab-fees" class="tab-content hidden animate-fade-in space-y-5"></section>
+    <section id="tab-reminders" class="tab-content hidden animate-fade-in space-y-5"></section>
+    <section id="tab-profiles" class="tab-content hidden animate-fade-in space-y-5"></section>
+  </main>
+
+  <!-- ===================== FOOTER RINGKAS ===================== -->
+  <footer class="border-t border-borderSoft bg-surface/60 py-4 text-center text-xs text-textMuted">
+    Tracker Persekolahan Anak-anak • Kegunaan Keluarga Faizal &amp; Hidayah (Hannah, Haleena &amp; Haseena)
+  </footer>
+
+  <!-- ===================== DRAWER REMINDER SISI ===================== -->
+  <div id="reminderDrawerOverlay" class="fixed inset-0 z-40 hidden bg-textMain/25 backdrop-blur-[2px]" onclick="toggleReminderDrawer(false)"></div>
+  <aside id="reminderDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream border-l border-borderSoft shadow-2xl hidden flex-col">
+    <div class="px-5 py-4 bg-surface border-b border-borderSoft flex items-center justify-between">
+      <div>
+        <h2 class="text-base font-bold text-textMain">Panel Reminder Kongsi</h2>
+        <p class="text-xs text-textMuted">Nota pantas antara Faizal &amp; Hidayah</p>
+      </div>
+      <button onclick="toggleReminderDrawer(false)" class="p-2 rounded-xl bg-cream text-textMuted hover:text-textMain transition-smooth">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="p-4 border-b border-borderSoft bg-surface/60">
+      <button onclick="toggleReminderDrawer(false); openReminderModal();" class="w-full py-2.5 rounded-xl bg-butter text-butterText font-semibold text-sm hover:opacity-90 transition-smooth">
+        + Tambah Reminder Baharu
+      </button>
+    </div>
+    <div id="drawerReminderList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  </aside>
+
+  <!-- ===================== MODAL UMUM ===================== -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-textMain/30 backdrop-blur-[2px]">
+    <div id="modalCard" class="bg-surface border border-borderSoft rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 border-b border-borderSoft flex items-center justify-between bg-cream/60">
+        <h3 id="modalTitle" class="text-base font-bold text-textMain">Tajuk</h3>
+        <button onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-borderSoft/60 text-textMuted hover:text-textMain transition-smooth">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFIKASI ===================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================== JAVASCRIPT LOGIK UTAMA ===================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI & IDENTITI WARNA PASTEL
+    // =========================================================================
+    const LOCAL_STATE_KEY = 'tracker_persekolahan_state_v2';
+    const CHILDREN = ['Hannah', 'Haleena', 'Haseena'];
+    const MONTHS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+    const CHECKLIST_CATEGORIES = [
+      'Pakaian Seragam',
+      'Kasut & Stokin',
+      'Beg & Alat Tulis',
+      'Buku Teks & Kerja',
+      'Keperluan KAFA',
+      'Lain-lain'
+    ];
+    const FEE_CATEGORIES = [
+      'Tuisyen',
+      'Transportation',
+      'Yuran KAFA',
+      'Duit PIBG',
+      'Lain-lain'
+    ];
+
+    const CHILD_STYLES = {
+      'Semua':   { bg: 'bg-allBg',     text: 'text-allText',     bar: '#8EAEC0' },
+      'Hannah':  { bg: 'bg-hannahBg',  text: 'text-hannahText',  bar: '#7CA88A' },
+      'Haleena': { bg: 'bg-haleenaBg', text: 'text-haleenaText', bar: '#9F8EC0' },
+      'Haseena': { bg: 'bg-haseenaBg', text: 'text-haseenaText', bar: '#C99393' }
+    };
+
+    const PRIORITY_STYLES = {
+      'Biasa':   { bg: 'bg-tealSoft', text: 'text-tealText' },
+      'Penting': { bg: 'bg-butter',   text: 'text-butterText' },
+      'Segera':  { bg: 'bg-peach',    text: 'text-peachText' }
+    };
+
+    // =========================================================================
+    // 2. DATA CONTOH (STARTER DATA) UNTUK 2027 - 2029
+    // =========================================================================
+    function createInitialState() {
+      return {
+        currentYear: '2027',
+        currentRole: 'Faizal',
+        selectedChild: 'Semua',
+        activeTab: 'dashboard',
+        checklistSearch: '',
+        checklistStatusFilter: 'Semua',
+        checklistCategoryFilter: 'Semua',
+        reminderFilter: 'Aktif',
+        profiles: {
+          Hannah: {
+            sekolah: 'SK Puchong Utama',
+            darjah: 'Darjah 5 (2027)',
+            bajuSekolah: 'Saiz 34 (Lengan Panjang)',
+            seluarKain: 'Saiz 30 (Kain Biru Gelap)',
+            kasut: 'Saiz 5 UK / 38 EU (Hitam)',
+            tudungKafa: 'Saiz M (Putih / Hijau KAFA)',
+            alahanNota: 'Alahan ringan habuk. Perlukan botol air tahan lasak.'
+          },
+          Haleena: {
+            sekolah: 'SK Puchong Utama',
+            darjah: 'Darjah 3 (2027)',
+            bajuSekolah: 'Saiz 30 (Lengan Panjang)',
+            seluarKain: 'Saiz 28 (Kain Biru Gelap)',
+            kasut: 'Saiz 3 UK / 35 EU (Hitam)',
+            tudungKafa: 'Saiz S (Putih / Hijau KAFA)',
+            alahanNota: 'Tiada alahan. Suka warna lavender.'
+          },
+          Haseena: {
+            sekolah: 'SK Puchong Utama',
+            darjah: 'Darjah 1 (2027)',
+            bajuSekolah: 'Saiz 26 (Lengan Panjang)',
+            seluarKain: 'Saiz 24 (Kain Biru Gelap)',
+            kasut: 'Saiz 1 UK / 32 EU (Hitam)',
+            tudungKafa: 'Saiz XS (Putih / Hijau KAFA)',
+            alahanNota: 'Tahun 1 sesi 2027. Perlu label nama pada semua barang.'
+          }
+        },
+        years: {
+          '2027': {
+            budgetTarget: 12000,
+            checklist: [
+              { id: 'c1', child: 'Hannah', category: 'Pakaian Seragam', name: 'Baju Kurung Sekolah (2 pasang)', qtySize: 'Saiz 34', estPrice: 120, actualPrice: 116, done: true, note: 'Beli di Hari-Hari', updatedBy: 'Hidayah' },
+              { id: 'c2', child: 'Hannah', category: 'Kasut & Stokin', name: 'Kasut Sekolah Hitam & Stokin (3 pasang)', qtySize: 'Saiz 38 EU', estPrice: 95, actualPrice: 89, done: true, note: 'Jenama Pallas', updatedBy: 'Faizal' },
+              { id: 'c3', child: 'Hannah', category: 'Beg & Alat Tulis', name: 'Beg Sekolah Ergonomik', qtySize: '1 unit', estPrice: 140, actualPrice: 0, done: false, note: 'Cari yang ringan & kalis air', updatedBy: 'Hidayah' },
+              { id: 'c4', child: 'Hannah', category: 'Buku Teks & Kerja', name: 'Set Buku Aktiviti & Latihan Tahap 2', qtySize: '1 set', estPrice: 110, actualPrice: 0, done: false, note: 'Kedai buku sekolah', updatedBy: 'Faizal' },
+              { id: 'c5', child: 'Hannah', category: 'Keperluan KAFA', name: 'Baju Uniform KAFA & Tudung Hijau', qtySize: 'Saiz 34 / M', estPrice: 85, actualPrice: 82, done: true, note: 'Lengkap dengan lencana', updatedBy: 'Hidayah' },
+              { id: 'c6', child: 'Haleena', category: 'Pakaian Seragam', name: 'Baju Kurung & Kain Sekolah (2 pasang)', qtySize: 'Saiz 30', estPrice: 110, actualPrice: 108, done: true, note: 'Kain koshibo sejuk', updatedBy: 'Hidayah' },
+              { id: 'c7', child: 'Haleena', category: 'Kasut & Stokin', name: 'Kasut Hitam & Stokin Hitam', qtySize: 'Saiz 35 EU', estPrice: 85, actualPrice: 0, done: false, note: 'Belum cuba saiz baru', updatedBy: 'Faizal' },
+              { id: 'c8', child: 'Haleena', category: 'Beg & Alat Tulis', name: 'Kotak Pensel & Set Warna', qtySize: '1 set', estPrice: 60, actualPrice: 54, done: true, note: 'Sudah label nama', updatedBy: 'Hidayah' },
+              { id: 'c9', child: 'Haleena', category: 'Keperluan KAFA', name: 'Buku Teks & Kitab KAFA Darjah 3', qtySize: '1 set', estPrice: 75, actualPrice: 0, done: false, note: 'Tunggu senarai ustazah', updatedBy: 'Hidayah' },
+              { id: 'c10', child: 'Haseena', category: 'Pakaian Seragam', name: 'Baju Sekolah Tahun 1 (3 pasang)', qtySize: 'Saiz 26', estPrice: 150, actualPrice: 145, done: true, note: 'Standby 3 pasang', updatedBy: 'Hidayah' },
+              { id: 'c11', child: 'Haseena', category: 'Kasut & Stokin', name: 'Kasut Sekolah Velcro', qtySize: 'Saiz 32 EU', estPrice: 70, actualPrice: 0, done: false, note: 'Pilih yang mudah sarung', updatedBy: 'Faizal' },
+              { id: 'c12', child: 'Haseena', category: 'Beg & Alat Tulis', name: 'Beg Ringan & Alat Tulis Asas', qtySize: '1 set', estPrice: 130, actualPrice: 0, done: false, note: 'Termasuk stiker nama', updatedBy: 'Hidayah' },
+              { id: 'c13', child: 'Haseena', category: 'Lain-lain', name: 'Bekas Makanan & Botol Air', qtySize: '1 set', estPrice: 65, actualPrice: 58, done: true, note: 'BPA-free', updatedBy: 'Faizal' }
+            ],
+            fees: [
+              { id: 'f1', child: 'Hannah', category: 'Tuisyen', name: 'Tuisyen Matematik & Sains', frequency: 'bulanan', amount: 150, note: 'Pusat Tuisyen Bijak', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-03' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-02' } } },
+              { id: 'f2', child: 'Haleena', category: 'Tuisyen', name: 'Tuisyen Bahasa Inggeris & BM', frequency: 'bulanan', amount: 120, note: 'Kelas malam Selasa/Khamis', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-04' } } },
+              { id: 'f3', child: 'Semua', category: 'Transportation', name: 'Van Sekolah (Hannah, Haleena & Haseena)', frequency: 'bulanan', amount: 300, note: 'Pemandu: Pak Cik Rahman (RM100 x 3)', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-02' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-01' } } },
+              { id: 'f4', child: 'Hannah', category: 'Yuran KAFA', name: 'Yuran Bulanan KAFA', frequency: 'bulanan', amount: 80, note: 'Bayar sebelum 5hb', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
+              { id: 'f5', child: 'Haleena', category: 'Yuran KAFA', name: 'Yuran Bulanan KAFA', frequency: 'bulanan', amount: 80, note: 'Bayar sebelum 5hb', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
+              { id: 'f6', child: 'Haseena', category: 'Yuran KAFA', name: 'Yuran Bulanan KAFA', frequency: 'bulanan', amount: 80, note: 'Bayar sebelum 5hb', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
+              { id: 'f7', child: 'Semua', category: 'Duit PIBG', name: 'Sumbangan PIBG Keluarga (1 Rumah)', frequency: 'tahunan', amount: 100, note: 'Bayar semasa mesyuarat agung', payments: { Tahunan: { paid: true, by: 'Faizal', date: '2027-01-12' } } },
+              { id: 'f8', child: 'Haseena', category: 'Yuran KAFA', name: 'Pendaftaran Tahunan KAFA Tahun 1', frequency: 'tahunan', amount: 180, note: 'Termasuk kad & fail pelajar', payments: { Tahunan: { paid: true, by: 'Hidayah', date: '2026-12-20' } } },
+              { id: 'f9', child: 'Hannah', category: 'Lain-lain', name: 'Yuran Koperasi & Insurans Takaful', frequency: 'tahunan', amount: 65, note: 'Dibayar melalui guru kelas', payments: {} },
+              { id: 'f10', child: 'Haleena', category: 'Lain-lain', name: 'Yuran Sukan & Lawatan Sekolah', frequency: 'tahunan', amount: 90, note: 'Anggaran awal tahun', payments: {} }
+            ],
+            reminders: [
+              { id: 'r1', title: 'Orientasi Tahun 1 Haseena', details: 'Bawa salinan surat beranak, kad kesihatan dan borang pengesahan sekolah. Sesi bermula jam 8.30 pagi di dewan.', date: '2027-01-02', child: 'Haseena', priority: 'Segera', author: 'Hidayah', updatedAt: '2026-12-20 09:15', pinned: true, done: false },
+              { id: 'r2', title: 'Bayar Van Sekolah Pak Cik Rahman', details: 'Bank-in RM300 untuk tambang bulan Januari bagi ketiga-tiga anak sebelum sesi sekolah bermula.', date: '2027-01-03', child: 'Semua', priority: 'Penting', author: 'Faizal', updatedAt: '2026-12-21 14:30', pinned: true, done: false },
+              { id: 'r3', title: 'Beli Kasut Sekolah Haleena & Haseena', details: 'Pergi hujung minggu ni. Jangan lupa bawa stokin sekali untuk cuba saiz yang selesa.', date: '2026-12-27', child: 'Haleena', priority: 'Penting', author: 'Hidayah', updatedAt: '2026-12-21 18:05', pinned: false, done: false },
+              { id: 'r4', title: 'Ambil Buku Teks Hannah', details: 'Semak semua buku teks dari SPBT supaya cukup dan terus balut dengan plastik lutsinar.', date: '2027-01-04', child: 'Hannah', priority: 'Biasa', author: 'Faizal', updatedAt: '2026-12-19 11:00', pinned: false, done: true }
+            ]
+          },
+          '2028': {
+            budgetTarget: 12500,
+            checklist: [
+              { id: 'c28_1', child: 'Semua', category: 'Pakaian Seragam', name: 'Semak & Tambah Baju Seragam Sesi 2028', qtySize: 'Ikut saiz semasa', estPrice: 350, actualPrice: 0, done: false, note: 'Perancangan awal', updatedBy: 'Faizal' }
+            ],
+            fees: [
+              { id: 'f28_1', child: 'Semua', category: 'Duit PIBG', name: 'Sumbangan PIBG 2028', frequency: 'tahunan', amount: 100, note: '', payments: {} }
+            ],
+            reminders: [
+              { id: 'r28_1', title: 'Semak Jadual Tuisyen Hannah (Darjah 6)', details: 'Persediaan awal tahun akhir sekolah rendah.', date: '2027-12-10', child: 'Hannah', priority: 'Penting', author: 'Faizal', updatedAt: '2026-12-20 10:00', pinned: true, done: false }
+            ]
+          },
+          '2029': {
+            budgetTarget: 13500,
+            checklist: [],
+            fees: [],
+            reminders: []
+          }
+        }
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.years && parsed.profiles) return parsed;
+        }
+      } catch (e) {
+        console.warn('Gagal membaca localStorage:', e);
+      }
+      return createInitialState();
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan localStorage:', e);
+      }
+    }
+
+    let state = loadLocalState();
+
+    // =========================================================================
+    // 3. FUNGSI PEMBANTU (UTILITI)
+    // =========================================================================
+    function getYearData() {
+      if (!state.years[state.currentYear]) {
+        state.years[state.currentYear] = { budgetTarget: 12000, checklist: [], fees: [], reminders: [] };
+      }
+      return state.years[state.currentYear];
+    }
+
+    function formatRM(value) {
+      const num = Number(value) || 0;
+      return 'RM ' + num.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function nowTimestamp() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function generateId(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function matchesChildFilter(itemChild) {
+      if (state.selectedChild === 'Semua') return true;
+      return itemChild === state.selectedChild || itemChild === 'Semua';
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const styles = type === 'error'
+        ? 'bg-peach text-peachText border-[#E0BFB0]'
+        : 'bg-hannahBg text-hannahText border-[#BBD4C3]';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-soft text-xs font-semibold animate-fade-in ${styles}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function getFeeStats(fee) {
+      if (fee.frequency === 'tahunan') {
+        const paid = Boolean(fee.payments?.Tahunan?.paid);
+        const amt = Number(fee.amount) || 0;
+        return {
+          totalExpected: amt,
+          totalPaid: paid ? amt : 0,
+          totalUnpaid: paid ? 0 : amt,
+          paidCount: paid ? 1 : 0,
+          totalCount: 1
+        };
+      }
+      let paidCount = 0;
+      MONTHS.forEach(m => {
+        if (fee.payments?.[m]?.paid) paidCount++;
+      });
+      const amt = Number(fee.amount) || 0;
+      return {
+        totalExpected: amt * 12,
+        totalPaid: amt * paidCount,
+        totalUnpaid: amt * (12 - paidCount),
+        paidCount,
+        totalCount: 12
+      };
+    }
+
+    function calculateDashboardMetrics() {
+      const yd = getYearData();
+      const filteredChecklist = yd.checklist.filter(i => matchesChildFilter(i.child));
+      const filteredFees = yd.fees.filter(f => matchesChildFilter(f.child));
+
+      const checklistSpent = filteredChecklist.reduce((acc, i) => {
+        if (i.done) return acc + (Number(i.actualPrice) > 0 ? Number(i.actualPrice) : (Number(i.estPrice) || 0));
+        return acc + (Number(i.actualPrice) || 0);
+      }, 0);
+      const checklistDoneCount = filteredChecklist.filter(i => i.done).length;
+      const checklistPct = filteredChecklist.length ? Math.round((checklistDoneCount / filteredChecklist.length) * 100) : 0;
+
+      let feesPaid = 0;
+      let feesUnpaid = 0;
+      let feesExpected = 0;
+      filteredFees.forEach(f => {
+        const st = getFeeStats(f);
+        feesPaid += st.totalPaid;
+        feesUnpaid += st.totalUnpaid;
+        feesExpected += st.totalExpected;
+      });
+
+      const totalSpent = checklistSpent + feesPaid;
+      const budgetTarget = Number(yd.budgetTarget) || 0;
+      const balance = budgetTarget - totalSpent;
+
+      const byChild = {};
+      CHILDREN.forEach(c => {
+        const cSpent = yd.checklist.filter(i => i.child === c).reduce((acc, i) => {
+          if (i.done) return acc + (Number(i.actualPrice) > 0 ? Number(i.actualPrice) : (Number(i.estPrice) || 0));
+          return acc + (Number(i.actualPrice) || 0);
+        }, 0);
+        const cFees = yd.fees.filter(f => f.child === c).reduce((acc, f) => acc + getFeeStats(f).totalPaid, 0);
+        byChild[c] = cSpent + cFees;
+      });
+
+      const sharedSpent = yd.checklist.filter(i => i.child === 'Semua').reduce((acc, i) => acc + (i.done ? (Number(i.actualPrice) || Number(i.estPrice) || 0) : (Number(i.actualPrice) || 0)), 0)
+        + yd.fees.filter(f => f.child === 'Semua').reduce((acc, f) => acc + getFeeStats(f).totalPaid, 0);
+
+      const categoryTotals = {
+        'Persiapan Sekolah': checklistSpent,
+        'Tuisyen': 0,
+        'Transportation': 0,
+        'Yuran KAFA': 0,
+        'Duit PIBG': 0,
+        'Lain-lain': 0
+      };
+      filteredFees.forEach(f => {
+        const paid = getFeeStats(f).totalPaid;
+        if (categoryTotals[f.category] !== undefined) {
+          categoryTotals[f.category] += paid;
+        } else {
+          categoryTotals['Lain-lain'] += paid;
+        }
+      });
+
+      return {
+        budgetTarget,
+        totalSpent,
+        balance,
+        feesUnpaid,
+        feesPaid,
+        feesExpected,
+        checklistDoneCount,
+        checklistTotalCount: filteredChecklist.length,
+        checklistPct,
+        checklistSpent,
+        byChild,
+        sharedSpent,
+        categoryTotals
+      };
+    }
+
+    // =========================================================================
+    // 4. KAWALAN HEADER & NAVIGASI
+    // =========================================================================
+    function renderHeaderControls() {
+      const yearSelect = document.getElementById('yearSelect');
+      const sortedYears = Object.keys(state.years).sort();
+      yearSelect.innerHTML = sortedYears.map(y =>
+        `<option value="${y}" ${y === state.currentYear ? 'selected' : ''}>${y}</option>`
+      ).join('');
+      document.getElementById('activeYearLabel').textContent = state.currentYear;
+
+      const faizalBtn = document.getElementById('roleFaizalBtn');
+      const hidayahBtn = document.getElementById('roleHidayahBtn');
+      if (state.currentRole === 'Faizal') {
+        faizalBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-allBg text-allText transition-smooth';
+        hidayahBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-textMuted hover:text-textMain transition-smooth';
+        document.getElementById('roleIndicatorText').textContent = 'Faizal';
+        document.getElementById('roleIndicatorDot').className = 'w-2.5 h-2.5 rounded-full bg-[#8EAEC0]';
+      } else {
+        hidayahBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-haseenaBg text-haseenaText transition-smooth';
+        faizalBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-textMuted hover:text-textMain transition-smooth';
+        document.getElementById('roleIndicatorText').textContent = 'Hidayah';
+        document.getElementById('roleIndicatorDot').className = 'w-2.5 h-2.5 rounded-full bg-[#C99393]';
+      }
+
+      const childBar = document.getElementById('childFilterBar');
+      childBar.innerHTML = `<span class="text-xs text-textMuted font-medium mr-1 shrink-0">Anak:</span>` +
+        ['Semua', ...CHILDREN].map(c => {
+          const st = CHILD_STYLES[c];
+          const active = state.selectedChild === c;
+          return `<button onclick="setChildFilter('${c}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth ${
+            active
+              ? `${st.bg} ${st.text} shadow-sm ring-1 ring-inset ring-black/5`
+              : 'bg-surface border border-borderSoft text-textMuted hover:text-textMain'
+          }">${c}</button>`;
+        }).join('');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth ${
+          isActive ? 'bg-textMain text-white shadow-sm' : 'text-textMuted hover:bg-cream hover:text-textMain'
+        }`;
+      });
+
+      document.querySelectorAll('.tab-content').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== `tab-${state.activeTab}`);
+      });
+
+      const activeReminders = getYearData().reminders.filter(r => !r.done).length;
+      ['mobileReminderBadge', 'desktopReminderBadge'].forEach(id => {
+        const badge = document.getElementById(id);
+        if (activeReminders > 0) {
+          badge.textContent = activeReminders;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    function changeYear(year) {
+      state.currentYear = year;
+      renderAll(false);
+      showToast(`Beralih ke tahun persekolahan ${year}`);
+    }
+
+    function setRole(role) {
+      state.currentRole = role;
+      renderHeaderControls();
+      saveLocalState();
+      showToast(`Peranan ditukar kepada ${role}`);
+    }
+
+    function setChildFilter(child) {
+      state.selectedChild = child;
+      renderAll(false);
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      renderAll(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAddYearModal() {
+      const nextYear = String(Math.max(...Object.keys(state.years).map(Number)) + 1);
+      openModal('Tambah Tahun Persekolahan', `
+        <form onsubmit="handleAddYear(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Tahun Baharu</label>
+            <input id="newYearInput" type="number" min="2025" max="2050" value="${nextYear}" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Sasaran Bajet Tahunan (RM)</label>
+            <input id="newYearBudget" type="number" min="0" step="100" value="12000" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText text-xs font-semibold hover:opacity-90">Simpan Tahun</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleAddYear(e) {
+      e.preventDefault();
+      const y = document.getElementById('newYearInput').value.trim();
+      const b = Number(document.getElementById('newYearBudget').value) || 0;
+      if (state.years[y]) {
+        showToast(`Tahun ${y} sudah wujud.`, 'error');
+        return;
+      }
+      state.years[y] = { budgetTarget: b, checklist: [], fees: [], reminders: [] };
+      state.currentYear = y;
+      closeModal();
+      renderAll();
+      showToast(`Tahun ${y} berjaya ditambah!`);
+    }
+
+    // =========================================================================
+    // 5. TAB: DASHBOARD RINGKASAN
+    // =========================================================================
+    function renderDashboard() {
+      const m = calculateDashboardMetrics();
+      const yd = getYearData();
+      const budgetUsedPct = m.budgetTarget > 0 ? Math.min(100, Math.round((m.totalSpent / m.budgetTarget) * 100)) : 0;
+      const isOverBudget = m.balance < 0;
+      const isNearBudget = !isOverBudget && budgetUsedPct >= 80;
+
+      const upcomingReminders = [...yd.reminders]
+        .filter(r => !r.done && matchesChildFilter(r.child))
+        .sort((a, b) => (b.pinned - a.pinned) || (a.date || '').localeCompare(b.date || ''))
+        .slice(0, 4);
+
+      const container = document.getElementById('tab-dashboard');
+      container.innerHTML = `
+        <!-- Kad KPI Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-textMuted">Bajet Sasaran ${state.currentYear}</span>
+              <button onclick="openEditBudgetModal()" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-cream text-textMuted hover:text-textMain transition-smooth">Ubah</button>
+            </div>
+            <p class="mt-2 text-2xl font-bold text-textMain">${formatRM(m.budgetTarget)}</p>
+            <div class="mt-3 w-full h-2 rounded-full bg-cream overflow-hidden">
+              <div class="h-full rounded-full ${isOverBudget ? 'bg-[#C97B7B]' : isNearBudget ? 'bg-[#D9B650]' : 'bg-[#8EAEC0]'}" style="width: ${budgetUsedPct}%"></div>
+            </div>
+            <p class="mt-1.5 text-[11px] text-textMuted">${budgetUsedPct}% bajet telah digunakan</p>
+          </div>
+
+          <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
+            <span class="text-xs font-semibold text-textMuted">Dibelanjakan / Dibayar</span>
+            <p class="mt-2 text-2xl font-bold text-textMain">${formatRM(m.totalSpent)}</p>
+            <p class="mt-3 text-[11px] text-textMuted leading-relaxed">
+              Persiapan: <span class="font-semibold text-textMain">${formatRM(m.checklistSpent)}</span><br/>
+              Yuran Dibayar: <span class="font-semibold text-textMain">${formatRM(m.feesPaid)}</span>
+            </p>
+          </div>
+
+          <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
+            <span class="text-xs font-semibold text-textMuted">Baki Bajet</span>
+            <p class="mt-2 text-2xl font-bold ${isOverBudget ? 'text-[#B05858]' : 'text-hannahText'}">${formatRM(m.balance)}</p>
+            <div class="mt-3 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+              isOverBudget ? 'bg-peach text-peachText' : isNearBudget ? 'bg-butter text-butterText' : 'bg-hannahBg text-hannahText'
+            }">
+              ${isOverBudget ? 'Melebihi Bajet' : isNearBudget ? 'Hampir Capai Had' : 'Dalam Kawalan'}
+            </div>
+          </div>
+
+          <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
+            <span class="text-xs font-semibold text-textMuted">Yuran Belum Dibayar</span>
+            <p class="mt-2 text-2xl font-bold text-peachText">${formatRM(m.feesUnpaid)}</p>
+            <p class="mt-3 text-[11px] text-textMuted">
+              Persiapan Siap: <span class="font-semibold text-textMain">${m.checklistPct}%</span> (${m.checklistDoneCount}/${m.checklistTotalCount} item)
+            </p>
+          </div>
+        </div>
+
+        <!-- Bar Progres Mengikut Anak & Kategori -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-textMain">Perbelanjaan Mengikut Anak</h3>
+                <p class="text-xs text-textMuted">Persiapan &amp; yuran yang telah dibayar</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-allBg text-allText text-[11px] font-semibold">
+                Kongsi: ${formatRM(m.sharedSpent)}
+              </span>
+            </div>
+            <div class="space-y-4">
+              ${CHILDREN.map(child => {
+                const st = CHILD_STYLES[child];
+                const amt = m.byChild[child] || 0;
+                const maxVal = Math.max(...CHILDREN.map(c => m.byChild[c] || 0), m.sharedSpent, 100);
+                const pct = Math.min(100, Math.round((amt / maxVal) * 100));
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                      <span class="inline-flex items-center gap-1.5 font-semibold ${st.text}">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background:${st.bar}"></span>
+                        ${child}
+                      </span>
+                      <span class="font-bold text-textMain">${formatRM(amt)}</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-cream overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${st.bar}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
+            <div class="mb-4">
+              <h3 class="text-sm font-bold text-textMain">Perbelanjaan Mengikut Kategori</h3>
+              <p class="text-xs text-textMuted">Jumlah yang sudah selesai / dibayar (${state.selectedChild})</p>
+            </div>
+            <div class="space-y-3">
+              ${Object.entries(m.categoryTotals).map(([cat, amt], idx) => {
+                const colors = ['#7CA88A', '#9F8EC0', '#8EAEC0', '#C4A543', '#C99393', '#7DA1A1'];
+                const maxCat = Math.max(...Object.values(m.categoryTotals), 100);
+                const pct = Math.min(100, Math.round((amt / maxCat) * 100));
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-medium text-textMain">${cat}</span>
+                      <span class="font-semibold text-textMain">${formatRM(amt)}</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-cream overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${colors[idx % colors.length]}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Reminder Akan Datang -->
+        <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-textMain">Reminder Penting Akan Datang</h3>
+              <p class="text-xs text-textMuted">Nota kongsi antara Faizal &amp; Hidayah</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openReminderModal()" class="px-3 py-1.5 rounded-xl bg-butter text-butterText text-xs font-semibold hover:opacity-90 transition-smooth">+ Reminder</button>
+              <button onclick="switchTab('reminders')" class="px-3 py-1.5 rounded-xl bg-cream text-textMuted text-xs font-semibold hover:text-textMain transition-smooth">Lihat Semua</button>
+            </div>
+          </div>
+          ${upcomingReminders.length === 0 ? `
+            <div class="py-8 text-center text-xs text-textMuted bg-cream/60 rounded-2xl border border-dashed border-borderSoft">
+              Tiada reminder aktif buat masa ini. Klik <strong>+ Reminder</strong> untuk menambah nota baharu.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${upcomingReminders.map(r => renderReminderCardHTML(r)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openEditBudgetModal() {
+      const current = getYearData().budgetTarget;
+      openModal(`Tetapan Bajet Tahunan ${state.currentYear}`, `
+        <form onsubmit="handleEditBudget(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Sasaran Bajet Keseluruhan (RM)</label>
+            <input id="editBudgetInput" type="number" min="0" step="50" value="${current}" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-hannahBg text-hannahText text-xs font-semibold hover:opacity-90">Simpan Bajet</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleEditBudget(e) {
+      e.preventDefault();
+      getYearData().budgetTarget = Number(document.getElementById('editBudgetInput').value) || 0;
+      closeModal();
+      renderAll();
+      showToast('Sasaran bajet berjaya dikemas kini.');
+    }
+
+    // =========================================================================
+    // 6. TAB: PERSIAPAN BARANGAN PERSEKOLAHAN (CHECKLIST)
+    // =========================================================================
+    function renderChecklist() {
+      const yd = getYearData();
+      const q = state.checklistSearch.toLowerCase();
+      const items = yd.checklist.filter(item => {
+        if (!matchesChildFilter(item.child)) return false;
+        if (state.checklistStatusFilter === 'Siap' && !item.done) return false;
+        if (state.checklistStatusFilter === 'Belum' && item.done) return false;
+        if (state.checklistCategoryFilter !== 'Semua' && item.category !== state.checklistCategoryFilter) return false;
+        if (q && !(item.name.toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q) || (item.qtySize || '').toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById('tab-checklist').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-textMain">Persiapan Barangan Persekolahan ${state.currentYear}</h2>
+            <p class="text-xs text-textMuted">Senarai semak pakaian, kasut, alat tulis, buku &amp; keperluan KAFA.</p>
+          </div>
+          <button onclick="openChecklistModal()" class="px-4 py-2.5 rounded-2xl bg-tealSoft text-tealText text-xs font-bold hover:opacity-90 transition-smooth shadow-card shrink-0">
+            + Tambah Item
+          </button>
+        </div>
+
+        <div class="bg-surface border border-borderSoft rounded-2xl p-3 shadow-card grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input type="text" placeholder="Cari item, saiz atau nota..." value="${escapeHtml(state.checklistSearch)}"
+            oninput="state.checklistSearch=this.value; renderChecklist();"
+            class="px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/60 text-xs focus:outline-none focus:ring-2 focus:ring-allBg" />
+          <select onchange="state.checklistCategoryFilter=this.value; renderChecklist();" class="px-3 py-2 rounded-xl border border-borderSoft bg-cream/60 text-xs focus:outline-none">
+            <option value="Semua">Semua Kategori</option>
+            ${CHECKLIST_CATEGORIES.map(c => `<option value="${c}" ${state.checklistCategoryFilter === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <select onchange="state.checklistStatusFilter=this.value; renderChecklist();" class="px-3 py-2 rounded-xl border border-borderSoft bg-cream/60 text-xs focus:outline-none">
+            <option value="Semua" ${state.checklistStatusFilter === 'Semua' ? 'selected' : ''}>Semua Status</option>
+            <option value="Belum" ${state.checklistStatusFilter === 'Belum' ? 'selected' : ''}>Belum Siap</option>
+            <option value="Siap" ${state.checklistStatusFilter === 'Siap' ? 'selected' : ''}>Siap</option>
+          </select>
+        </div>
+
+        <div class="space-y-2.5">
+          ${items.length === 0 ? `
+            <div class="bg-surface border border-dashed border-borderSoft rounded-3xl p-10 text-center text-xs text-textMuted">
+              Tiada item ditemui bagi penapis ini.
+            </div>
+          ` : items.map(item => {
+            const st = CHILD_STYLES[item.child] || CHILD_STYLES['Semua'];
+            return `
+              <div class="bg-surface border border-borderSoft rounded-2xl p-4 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-smooth ${item.done ? 'opacity-80' : ''}">
+                <div class="flex items-start gap-3">
+                  <button onclick="toggleChecklistDone('${item.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-smooth ${
+                    item.done ? 'bg-hannahBg border-hannahText/50 text-hannahText' : 'border-borderSoft bg-cream hover:border-textMuted'
+                  }" title="Tanda selesai">
+                    ${item.done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                  </button>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-sm font-semibold text-textMain ${item.done ? 'line-through text-textMuted' : ''}">${escapeHtml(item.name)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${st.bg} ${st.text}">${item.child}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-cream text-textMuted border border-borderSoft">${escapeHtml(item.category)}</span>
+                    </div>
+                    <p class="mt-1 text-xs text-textMuted">
+                      ${item.qtySize ? `<span>Saiz/Kuantiti: <strong class="text-textMain">${escapeHtml(item.qtySize)}</strong></span> • ` : ''}
+                      ${item.note ? `<span>${escapeHtml(item.note)}</span> • ` : ''}
+                      <span>Kemaskini: ${escapeHtml(item.updatedBy || '-')}</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-4 pl-9 sm:pl-0">
+                  <div class="text-left sm:text-right">
+                    <div class="text-[11px] text-textMuted">Anggaran: ${formatRM(item.estPrice)}</div>
+                    <div class="text-xs font-bold text-textMain">Sebenar: ${item.actualPrice > 0 ? formatRM(item.actualPrice) : '-'}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openChecklistModal('${item.id}')" class="p-2 rounded-xl bg-cream text-textMuted hover:text-textMain transition-smooth" title="Edit">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    </button>
+                    <button onclick="deleteChecklistItem('${item.id}')" class="p-2 rounded-xl bg-peach/50 text-peachText hover:bg-peach transition-smooth" title="Padam">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleChecklistDone(id) {
+      const item = getYearData().checklist.find(i => i.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      item.updatedBy = state.currentRole;
+      if (item.done && !item.actualPrice) item.actualPrice = item.estPrice;
+      renderAll();
+      showToast(item.done ? `"${item.name}" ditanda siap!` : `"${item.name}" ditanda belum siap.`);
+    }
+
+    function deleteChecklistItem(id) {
+      getYearData().checklist = getYearData().checklist.filter(i => i.id !== id);
+      renderAll();
+      showToast('Item berjaya dipadam.');
+    }
+
+    function openChecklistModal(editId = null) {
+      const item = editId ? getYearData().checklist.find(i => i.id === editId) : null;
+      openModal(item ? 'Edit Item Persiapan' : 'Tambah Item Persiapan', `
+        <form onsubmit="handleSaveChecklist(event, '${editId || ''}')" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Nama Item</label>
+            <input id="clName" type="text" required value="${escapeHtml(item?.name || '')}" placeholder="Cth: Baju Kurung Sekolah (2 pasang)" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Anak</label>
+              <select id="clChild" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
+                ${['Semua', ...CHILDREN].map(c => `<option value="${c}" ${(item?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Kategori</label>
+              <select id="clCategory" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
+                ${CHECKLIST_CATEGORIES.map(c => `<option value="${c}" ${item?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Saiz / Kuantiti</label>
+              <input id="clQty" type="text" value="${escapeHtml(item?.qtySize || '')}" placeholder="Saiz 30" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Anggaran (RM)</label>
+              <input id="clEst" type="number" step="0.01" min="0" value="${item?.estPrice ?? 0}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Sebenar (RM)</label>
+              <input id="clAct" type="number" step="0.01" min="0" value="${item?.actualPrice ?? 0}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Nota Ringkas</label>
+            <input id="clNote" type="text" value="${escapeHtml(item?.note || '')}" placeholder="Cth: Beli di kedai koperasi" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <input id="clDone" type="checkbox" ${item?.done ? 'checked' : ''} class="w-4 h-4 rounded accent-[#3E634D]" />
+            <label for="clDone" class="text-xs font-medium text-textMain">Sudah dibeli / siap</label>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText text-xs font-semibold hover:opacity-90">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleSaveChecklist(e, editId) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('clName').value.trim(),
+        child: document.getElementById('clChild').value,
+        category: document.getElementById('clCategory').value,
+        qtySize: document.getElementById('clQty').value.trim(),
+        estPrice: Number(document.getElementById('clEst').value) || 0,
+        actualPrice: Number(document.getElementById('clAct').value) || 0,
+        note: document.getElementById('clNote').value.trim(),
+        done: document.getElementById('clDone').checked,
+        updatedBy: state.currentRole
+      };
+      const yd = getYearData();
+      if (editId) {
+        const idx = yd.checklist.findIndex(i => i.id === editId);
+        if (idx > -1) yd.checklist[idx] = { ...yd.checklist[idx], ...data };
+        showToast('Item berjaya dikemas kini.');
+      } else {
+        yd.checklist.unshift({ id: generateId('c'), ...data });
+        showToast('Item baharu berjaya ditambah.');
+      }
+      closeModal();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. TAB: YURAN & KOMITMEN (BULANAN JAN-DIS & TAHUNAN)
+    // =========================================================================
+    function renderFees() {
+      const fees = getYearData().fees.filter(f => matchesChildFilter(f.child));
+      const monthlyFees = fees.filter(f => f.frequency === 'bulanan');
+      const annualFees = fees.filter(f => f.frequency === 'tahunan');
+
+      document.getElementById('tab-fees').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-textMain">Yuran &amp; Komitmen ${state.currentYear}</h2>
+            <p class="text-xs text-textMuted">Klik pada bulan (Jan–Dis) atau status tahunan untuk menanda bayaran selesai oleh ${state.currentRole}.</p>
+          </div>
+          <button onclick="openFeeModal()" class="px-4 py-2.5 rounded-2xl bg-haleenaBg text-haleenaText text-xs font-bold hover:opacity-90 transition-smooth shadow-card shrink-0">
+            + Tambah Yuran
+          </button>
+        </div>
+
+        <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-textMain">Komitmen Bulanan (Tuisyen, Van/Bas, KAFA)</h3>
+            <span class="text-xs text-textMuted">${monthlyFees.length} item</span>
+          </div>
+          ${monthlyFees.length === 0 ? `
+            <p class="text-xs text-textMuted py-6 text-center bg-cream/60 rounded-2xl border border-dashed border-borderSoft">Tiada yuran bulanan bagi penapis ini.</p>
+          ` : `
+            <div class="space-y-4">
+              ${monthlyFees.map(f => {
+                const st = CHILD_STYLES[f.child] || CHILD_STYLES['Semua'];
+                const fst = getFeeStats(f);
+                return `
+                  <div class="p-4 rounded-2xl border border-borderSoft bg-cream/40 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-sm font-bold text-textMain">${escapeHtml(f.name)}</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${st.bg} ${st.text}">${f.child}</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-surface border border-borderSoft text-textMuted">${escapeHtml(f.category)}</span>
+                        </div>
+                        <p class="text-xs text-textMuted mt-0.5">
+                          Kadar: <strong class="text-textMain">${formatRM(f.amount)}/bln</strong> • Terbayar: <strong class="text-hannahText">${fst.paidCount}/12 bln (${formatRM(fst.totalPaid)})</strong>
+                          ${f.note ? ` • ${escapeHtml(f.note)}` : ''}
+                        </p>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="openFeeModal('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-surface border border-borderSoft text-xs font-medium text-textMuted hover:text-textMain">Edit</button>
+                        <button onclick="deleteFee('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-peach/50 text-xs font-medium text-peachText hover:bg-peach">Padam</button>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5">
+                      ${MONTHS.map(m => {
+                        const p = f.payments?.[m];
+                        const isPaid = Boolean(p?.paid);
+                        return `
+                          <button onclick="toggleFeePayment('${f.id}', '${m}')" title="${isPaid ? `Dibayar oleh ${p.by} (${p.date})` : 'Klik untuk tanda selesai'}"
+                            class="p-2 rounded-xl border text-center transition-smooth ${
+                              isPaid ? 'bg-hannahBg border-[#BBD4C3] text-hannahText' : 'bg-surface border-borderSoft text-textMuted hover:border-textMuted'
+                            }">
+                            <div class="text-[11px] font-bold">${m}</div>
+                            <div class="text-[9px] mt-0.5 truncate">${isPaid ? escapeHtml(p.by) : 'Belum'}</div>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+
+        <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-textMain">Yuran Tahunan (PIBG, Pendaftaran KAFA, Lain-lain)</h3>
+            <span class="text-xs text-textMuted">${annualFees.length} item</span>
+          </div>
+          ${annualFees.length === 0 ? `
+            <p class="text-xs text-textMuted py-6 text-center bg-cream/60 rounded-2xl border border-dashed border-borderSoft">Tiada yuran tahunan bagi penapis ini.</p>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${annualFees.map(f => {
+                const st = CHILD_STYLES[f.child] || CHILD_STYLES['Semua'];
+                const p = f.payments?.Tahunan;
+                const isPaid = Boolean(p?.paid);
+                return `
+                  <div class="p-4 rounded-2xl border border-borderSoft bg-cream/40 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-sm font-bold text-textMain">${escapeHtml(f.name)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${st.bg} ${st.text}">${f.child}</span>
+                      </div>
+                      <p class="text-xs text-textMuted mt-1">${escapeHtml(f.category)} • <strong class="text-textMain">${formatRM(f.amount)}</strong></p>
+                      ${f.note ? `<p class="text-[11px] text-textMuted mt-0.5">${escapeHtml(f.note)}</p>` : ''}
+                      ${isPaid ? `<p class="text-[11px] text-hannahText font-medium mt-1">Selesai oleh ${escapeHtml(p.by)} pada ${p.date}</p>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderSoft/70">
+                      <button onclick="toggleFeePayment('${f.id}', 'Tahunan')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-smooth ${
+                        isPaid ? 'bg-hannahBg text-hannahText' : 'bg-butter text-butterText'
+                      }">
+                        ${isPaid ? '✓ Selesai Dibayar' : 'Tanda Selesai'}
+                      </button>
+                      <div class="flex items-center gap-1">
+                        <button onclick="openFeeModal('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-surface border border-borderSoft text-[11px] font-medium text-textMuted hover:text-textMain">Edit</button>
+                        <button onclick="deleteFee('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-peach/50 text-[11px] font-medium text-peachText hover:bg-peach">Padam</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function toggleFeePayment(feeId, key) {
+      const fee = getYearData().fees.find(f => f.id === feeId);
+      if (!fee) return;
+      if (!fee.payments) fee.payments = {};
+      if (fee.payments[key]?.paid) {
+        delete fee.payments[key];
+        showToast(`Status bayaran ${key} (${fee.name}) dibatalkan.`);
+      } else {
+        const today = new Date().toISOString().slice(0, 10);
+        fee.payments[key] = { paid: true, by: state.currentRole, date: today };
+        showToast(`Bayaran ${key} (${fee.name}) ditanda selesai oleh ${state.currentRole}.`);
+      }
+      renderAll();
+    }
+
+    function deleteFee(id) {
+      getYearData().fees = getYearData().fees.filter(f => f.id !== id);
+      renderAll();
+      showToast('Rekod yuran berjaya dipadam.');
+    }
+
+    function openFeeModal(editId = null) {
+      const fee = editId ? getYearData().fees.find(f => f.id === editId) : null;
+      openModal(fee ? 'Edit Yuran / Komitmen' : 'Tambah Yuran / Komitmen', `
+        <form onsubmit="handleSaveFee(event, '${editId || ''}')" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Nama Yuran</label>
+            <input id="feeName" type="text" required value="${escapeHtml(fee?.name || '')}" placeholder="Cth: Tuisyen Matematik" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Anak</label>
+              <select id="feeChild" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
+                ${['Semua', ...CHILDREN].map(c => `<option value="${c}" ${(fee?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Kategori</label>
+              <select id="feeCategory" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
+                ${FEE_CATEGORIES.map(c => `<option value="${c}" ${fee?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Kekerapan</label>
+              <select id="feeFreq" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
+                <option value="bulanan" ${fee?.frequency === 'bulanan' ? 'selected' : ''}>Bulanan (Jan–Dis)</option>
+                <option value="tahunan" ${fee?.frequency === 'tahunan' ? 'selected' : ''}>Tahunan (Sekali setahun)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Amaun (RM)</label>
+              <input id="feeAmount" type="number" step="0.01" min="0" required value="${fee?.amount ?? 0}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Nota</label>
+            <input id="feeNote" type="text" value="${escapeHtml(fee?.note || '')}" placeholder="Cth: Bayar sebelum 5hb setiap bulan" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-haleenaBg text-haleenaText text-xs font-semibold hover:opacity-90">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleSaveFee(e, editId) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('feeName').value.trim(),
+        child: document.getElementById('feeChild').value,
+        category: document.getElementById('feeCategory').value,
+        frequency: document.getElementById('feeFreq').value,
+        amount: Number(document.getElementById('feeAmount').value) || 0,
+        note: document.getElementById('feeNote').value.trim()
+      };
+      const yd = getYearData();
+      if (editId) {
+        const idx = yd.fees.findIndex(f => f.id === editId);
+        if (idx > -1) yd.fees[idx] = { ...yd.fees[idx], ...data };
+        showToast('Rekod yuran dikemas kini.');
+      } else {
+        yd.fees.push({ id: generateId('f'), ...data, payments: {} });
+        showToast('Yuran baharu ditambah.');
+      }
+      closeModal();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. TAB & DRAWER: PANEL REMINDER & NOTA KONGSI (TIADA EKSPORT .ICS)
+    // =========================================================================
+    function renderReminderCardHTML(r) {
+      const cStyle = CHILD_STYLES[r.child] || CHILD_STYLES['Semua'];
+      const pStyle = PRIORITY_STYLES[r.priority] || PRIORITY_STYLES['Biasa'];
+      return `
+        <div class="bg-surface border border-borderSoft rounded-2xl p-4 shadow-card space-y-2.5 ${r.done ? 'opacity-70' : ''}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${r.pinned ? `<span class="text-[11px] font-bold text-butterText bg-butter px-2 py-0.5 rounded-full">Pin</span>` : ''}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${pStyle.bg} ${pStyle.text}">${r.priority}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${cStyle.bg} ${cStyle.text}">${r.child}</span>
+              </div>
+              <h4 class="text-sm font-bold text-textMain ${r.done ? 'line-through text-textMuted' : ''}">${escapeHtml(r.title)}</h4>
+            </div>
+            <button onclick="toggleReminderPin('${r.id}')" class="p-1.5 rounded-xl ${r.pinned ? 'bg-butter text-butterText' : 'bg-cream text-textMuted hover:text-textMain'}" title="Pin ke atas">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            </button>
+          </div>
+          ${r.details ? `<p class="text-xs text-textMuted leading-relaxed">${escapeHtml(r.details)}</p>` : ''}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderSoft/70 text-[11px] text-textMuted">
+            <div class="space-y-0.5">
+              ${r.date ? `<div><strong class="text-textMain">Tarikh:</strong> ${r.date}</div>` : ''}
+              <div>Oleh: <strong>${escapeHtml(r.author)}</strong>${r.updatedAt ? ` • ${escapeHtml(r.updatedAt)}` : ''}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openReminderModal('${r.id}')" class="px-2 py-1 rounded-lg bg-cream text-textMuted hover:text-textMain font-semibold">Edit</button>
+              <button onclick="toggleReminderDone('${r.id}')" class="px-2.5 py-1 rounded-lg font-semibold transition-smooth ${
+                r.done ? 'bg-cream text-textMuted' : 'bg-hannahBg text-hannahText'
+              }">
+                ${r.done ? 'Aktifkan' : 'Selesai'}
+              </button>
+              <button onclick="deleteReminder('${r.id}')" class="px-2 py-1 rounded-lg bg-peach/50 text-peachText hover:bg-peach font-semibold">Padam</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReminders() {
+      const list = getYearData().reminders
+        .filter(r => {
+          if (!matchesChildFilter(r.child)) return false;
+          if (state.reminderFilter === 'Aktif' && r.done) return false;
+          if (state.reminderFilter === 'Selesai' && !r.done) return false;
+          return true;
+        })
+        .sort((a, b) => (b.pinned - a.pinned) || (a.date || '9999').localeCompare(b.date || '9999'));
+
+      document.getElementById('tab-reminders').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-textMain">Panel Reminder &amp; Nota Kongsi</h2>
+            <p class="text-xs text-textMuted">Catat perkara penting untuk rujukan bersama Faizal &amp; Hidayah.</p>
+          </div>
+          <button onclick="openReminderModal()" class="px-4 py-2.5 rounded-2xl bg-butter text-butterText text-xs font-bold hover:opacity-90 transition-smooth shadow-card shrink-0">
+            + Tambah Reminder
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          ${['Aktif', 'Selesai', 'Semua'].map(f => `
+            <button onclick="state.reminderFilter='${f}'; renderReminders();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-smooth ${
+              state.reminderFilter === f ? 'bg-textMain text-white' : 'bg-surface border border-borderSoft text-textMuted hover:text-textMain'
+            }">${f}</button>
+          `).join('')}
+        </div>
+
+        ${list.length === 0 ? `
+          <div class="bg-surface border border-dashed border-borderSoft rounded-3xl p-10 text-center text-xs text-textMuted">
+            Tiada reminder dalam kategori ini.
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(r => renderReminderCardHTML(r)).join('')}
+          </div>
+        `}
+      `;
+
+      const drawerList = document.getElementById('drawerReminderList');
+      const allActive = [...getYearData().reminders]
+        .filter(r => !r.done)
+        .sort((a, b) => (b.pinned - a.pinned) || (a.date || '9999').localeCompare(b.date || '9999'));
+      drawerList.innerHTML = allActive.length === 0
+        ? `<p class="text-xs text-textMuted text-center py-8">Tiada reminder aktif.</p>`
+        : allActive.map(r => renderReminderCardHTML(r)).join('');
+    }
+
+    function toggleReminderDrawer(open) {
+      const drawer = document.getElementById('reminderDrawer');
+      const overlay = document.getElementById('reminderDrawerOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex', 'animate-slide-right');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex', 'animate-slide-right');
+      }
+    }
+
+    function openReminderModal(editId = null) {
+      const r = editId ? getYearData().reminders.find(x => x.id === editId) : null;
+      const defaultDate = r?.date || new Date().toISOString().slice(0, 10);
+      openModal(r ? 'Edit Reminder Kongsi' : 'Tambah Reminder Kongsi', `
+        <form onsubmit="handleSaveReminder(event, '${editId || ''}')" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Tajuk Reminder</label>
+            <input id="remTitle" type="text" required value="${escapeHtml(r?.title || '')}" placeholder="Cth: Mesyuarat Agung PIBG" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-butter" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-textMain mb-1">Butiran / Nota</label>
+            <textarea id="remDetails" rows="3" placeholder="Catat lokasi, masa atau dokumen yang perlu dibawa..." class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-butter">${escapeHtml(r?.details || '')}</textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Tarikh Peringatan</label>
+              <input id="remDate" type="date" value="${defaultDate}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Anak Berkaitan</label>
+              <select id="remChild" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
+                ${['Semua', ...CHILDREN].map(c => `<option value="${c}" ${(r?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-textMain mb-1">Keutamaan</label>
+              <select id="remPriority" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
+                <option value="Biasa" ${r?.priority === 'Biasa' ? 'selected' : ''}>Biasa</option>
+                <option value="Penting" ${(r?.priority || 'Penting') === 'Penting' ? 'selected' : ''}>Penting</option>
+                <option value="Segera" ${r?.priority === 'Segera' ? 'selected' : ''}>Segera</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <input id="remPinned" type="checkbox" ${r?.pinned ? 'checked' : ''} class="w-4 h-4 rounded accent-[#705D24]" />
+            <label for="remPinned" class="text-xs font-medium text-textMain">Pin ke bahagian atas</label>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-butter text-butterText text-xs font-semibold hover:opacity-90">Simpan Reminder</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleSaveReminder(e, editId) {
+      e.preventDefault();
+      const data = {
+        title: document.getElementById('remTitle').value.trim(),
+        details: document.getElementById('remDetails').value.trim(),
+        date: document.getElementById('remDate').value,
+        child: document.getElementById('remChild').value,
+        priority: document.getElementById('remPriority').value,
+        author: state.currentRole,
+        updatedAt: nowTimestamp(),
+        pinned: document.getElementById('remPinned').checked
+      };
+      const yd = getYearData();
+      if (editId) {
+        const idx = yd.reminders.findIndex(x => x.id === editId);
+        if (idx > -1) yd.reminders[idx] = { ...yd.reminders[idx], ...data };
+        showToast('Reminder berjaya dikemas kini.');
+      } else {
+        yd.reminders.unshift({ id: generateId('r'), ...data, done: false });
+        showToast('Reminder kongsi berjaya ditambah.');
+      }
+      closeModal();
+      renderAll();
+    }
+
+    function toggleReminderPin(id) {
+      const r = getYearData().reminders.find(x => x.id === id);
+      if (!r) return;
+      r.pinned = !r.pinned;
+      renderAll();
+    }
+
+    function toggleReminderDone(id) {
+      const r = getYearData().reminders.find(x => x.id === id);
+      if (!r) return;
+      r.done = !r.done;
+      r.updatedAt = nowTimestamp();
+      renderAll();
+      showToast(r.done ? 'Reminder ditanda selesai.' : 'Reminder diaktifkan semula.');
+    }
+
+    function deleteReminder(id) {
+      getYearData().reminders = getYearData().reminders.filter(x => x.id !== id);
+      renderAll();
+      showToast('Reminder dipadam.');
+    }
+
+    // =========================================================================
+    // 9. TAB: PROFIL & REKOD SAIZ ANAK
+    // =========================================================================
+    function renderProfiles() {
+      const list = state.selectedChild === 'Semua' ? CHILDREN : [state.selectedChild];
+      document.getElementById('tab-profiles').innerHTML = `
+        <div>
+          <h2 class="text-lg font-bold text-textMain">Profil &amp; Rekod Saiz Anak</h2>
+          <p class="text-xs text-textMuted">Rujukan pantas saiz baju, seluar/kain, kasut, tudung KAFA dan nota penting semasa membeli-belah.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          ${list.map(child => {
+            const p = state.profiles[child];
+            const st = CHILD_STYLES[child];
+            return `
+              <div class="bg-surface border border-borderSoft rounded-3xl overflow-hidden shadow-card flex flex-col">
+                <div class="p-5 ${st.bg} ${st.text} flex items-center justify-between">
+                  <div>
+                    <h3 class="text-lg font-bold">${child}</h3>
+                    <p class="text-xs font-medium opacity-90">${escapeHtml(p.darjah)}</p>
+                  </div>
+                  <button onclick="openProfileModal('${child}')" class="px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white text-xs font-semibold transition-smooth">
+                    Kemaskini
+                  </button>
+                </div>
+                <div class="p-5 space-y-3 text-xs flex-1">
+                  <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
+                    <span class="text-textMuted">Sekolah</span>
+                    <span class="font-semibold text-textMain text-right">${escapeHtml(p.sekolah)}</span>
+                  </div>
+                  <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
+                    <span class="text-textMuted">Baju Sekolah</span>
+                    <span class="font-semibold text-textMain text-right">${escapeHtml(p.bajuSekolah)}</span>
+                  </div>
+                  <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
+                    <span class="text-textMuted">Seluar / Kain</span>
+                    <span class="font-semibold text-textMain text-right">${escapeHtml(p.seluarKain)}</span>
+                  </div>
+                  <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
+                    <span class="text-textMuted">Kasut Sekolah</span>
+                    <span class="font-semibold text-textMain text-right">${escapeHtml(p.kasut)}</span>
+                  </div>
+                  <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
+                    <span class="text-textMuted">Tudung / KAFA</span>
+                    <span class="font-semibold text-textMain text-right">${escapeHtml(p.tudungKafa)}</span>
+                  </div>
+                  <div class="pt-1">
+                    <span class="text-textMuted block mb-1">Nota / Alahan</span>
+                    <p class="text-textMain bg-cream rounded-xl p-3 border border-borderSoft leading-relaxed">${escapeHtml(p.alahanNota || '-')}</p>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openProfileModal(child) {
+      const p = state.profiles[child];
+      openModal(`Kemaskini Profil & Saiz — ${child}`, `
+        <form onsubmit="handleSaveProfile(event, '${child}')" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Sekolah</label>
+              <input id="pfSekolah" type="text" value="${escapeHtml(p.sekolah)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Darjah / Kelas</label>
+              <input id="pfDarjah" type="text" value="${escapeHtml(p.darjah)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Saiz Baju</label>
+              <input id="pfBaju" type="text" value="${escapeHtml(p.bajuSekolah)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Seluar / Kain</label>
+              <input id="pfKain" type="text" value="${escapeHtml(p.seluarKain)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Saiz Kasut</label>
+              <input id="pfKasut" type="text" value="${escapeHtml(p.kasut)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Tudung / KAFA</label>
+              <input id="pfTudung" type="text" value="${escapeHtml(p.tudungKafa)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-textMain mb-1">Nota Sekolah / Alahan</label>
+            <textarea id="pfNota" rows="2" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">${escapeHtml(p.alahanNota)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft font-semibold text-textMuted hover:bg-cream">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-hannahBg text-hannahText font-semibold hover:opacity-90">Simpan Profil</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleSaveProfile(e, child) {
+      e.preventDefault();
+      state.profiles[child] = {
+        sekolah: document.getElementById('pfSekolah').value.trim(),
+        darjah: document.getElementById('pfDarjah').value.trim(),
+        bajuSekolah: document.getElementById('pfBaju').value.trim(),
+        seluarKain: document.getElementById('pfKain').value.trim(),
+        kasut: document.getElementById('pfKasut').value.trim(),
+        tudungKafa: document.getElementById('pfTudung').value.trim(),
+        alahanNota: document.getElementById('pfNota').value.trim()
+      };
+      closeModal();
+      renderAll();
+      showToast(`Profil ${child} berjaya dikemas kini.`);
+    }
+
+    // =========================================================================
+    // 10. MODAL & EKSPORT CSV / JSON
+    // =========================================================================
+    function openModal(title, bodyHtml) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function exportCSV() {
+      const yd = getYearData();
+      const rows = [['Jenis', 'Anak', 'Kategori', 'Nama', 'Anggaran/Kadar (RM)', 'Sebenar/Terbayar (RM)', 'Status']];
+      yd.checklist.forEach(i => {
+        rows.push(['Persiapan', i.child, i.category, i.name, i.estPrice, i.actualPrice, i.done ? 'Siap' : 'Belum']);
+      });
+      yd.fees.forEach(f => {
+        const st = getFeeStats(f);
+        rows.push([`Yuran (${f.frequency})`, f.child, f.category, f.name, st.totalExpected, st.totalPaid, `${st.paidCount}/${st.totalCount} dibayar`]);
+      });
+      const csvContent = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `laporan-persekolahan-${state.currentYear}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Laporan CSV tahun ${state.currentYear} berjaya dieksport.`);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sandaran-tracker-persekolahan-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Sandaran data JSON berjaya dimuat turun.');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.years && parsed.profiles) {
+            state = parsed;
+            renderAll();
+            showToast('Data sandaran berjaya diimport!');
+          } else {
+            showToast('Format fail JSON tidak sah.', 'error');
+          }
+        } catch (err) {
+          showToast('Gagal membaca fail JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // =========================================================================
+    // 11. RENDER KESELURUHAN
+    // =========================================================================
+    function renderAll(shouldSync = true) {
+      renderHeaderControls();
+      renderDashboard();
+      renderChecklist();
+      renderFees();
+      renderReminders();
+      renderProfiles();
+      saveLocalState();
+      if (shouldSync && typeof window.scheduleCloudSave === 'function') {
+        window.scheduleCloudSave();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => renderAll(false));
+  </script>
+
+  <!-- ===================== SIMPANAN AWAN FIREBASE v10 (GITHUB PAGES READY) ===================== -->
+  <script type="module">
+    // Konfigurasi Firebase projek anda (atau boleh ditukar melalui UI Modal "Kod Keluarga")
+    const firebaseConfig = {
+      apiKey: "AIzaSyCmFpEPaOpO1C-T1X2WUeJcnPFISEtxFLY",
+      authDomain: "school-tracker-ed098.firebaseapp.com",
+      projectId: "school-tracker-ed098",
+      storageBucket: "school-tracker-ed098.firebasestorage.app",
+      messagingSenderId: "1071012345572",
+      appId: "1:1071012345572:web:80fc549ca8c2e84f839ef1"
+    };
+
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const FAMILY_CODE_KEY = 'tracker_persekolahan_family_code';
+    const CUSTOM_FB_KEY = 'tracker_persekolahan_firebase_config';
+
+    let db = null;
+    let activeConfigKey = null;
+    let familyCode = localStorage.getItem(FAMILY_CODE_KEY) || 'faizal-hidayah-2027';
+    let unsubscribeSnapshot = null;
+    let isApplyingRemote = false;
+    let saveTimer = null;
+
+    function isConfigValid(cfg) {
+      if (!cfg || typeof cfg !== 'object') return false;
+      const required = ['apiKey', 'authDomain', 'projectId', 'appId'];
+      return required.every(k => typeof cfg[k] === 'string' && cfg[k].trim() !== '' && !cfg[k].includes('PASTE_'));
+    }
+
+    function getActiveConfig() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_FB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (isConfigValid(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn('Gagal membaca konfigurasi Firebase dari localStorage:', e);
+      }
+      if (isConfigValid(firebaseConfig)) return firebaseConfig;
+      return null;
+    }
+
+    function updateSyncUI(status, text) {
+      const dot = document.getElementById('syncStatusDot');
+      const label = document.getElementById('syncStatusText');
+      if (!dot || !label) return;
+      label.textContent = text;
+      if (status === 'connected') {
+        dot.className = 'w-2 h-2 rounded-full bg-[#5C9A74]';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-[#C4A543] animate-pulse';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-[#C97B7B]';
+      }
+    }
+
+    function subscribeToFamilyDoc() {
+      if (!db) return;
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      updateSyncUI('syncing', 'Menyegerak');
+
+      const docRef = doc(db, 'family_trackers', familyCode);
+      unsubscribeSnapshot = onSnapshot(
+        docRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data && data.payload) {
+              try {
+                const parsed = JSON.parse(data.payload);
+                if (parsed && parsed.years && parsed.profiles) {
+                  isApplyingRemote = true;
+                  const availableYears = Object.keys(parsed.years).sort();
+                  const nextYear = parsed.years[state.currentYear]
+                    ? state.currentYear
+                    : (availableYears[0] || state.currentYear);
+                  state = {
+                    ...state,
+                    years: parsed.years,
+                    profiles: parsed.profiles,
+                    currentYear: nextYear
+                  };
+                  renderAll(false);
+                  isApplyingRemote = false;
+                }
+              } catch (err) {
+                console.error('Ralat memproses data Firestore:', err);
+              }
+            }
+          } else {
+            saveStateToCloud(true);
+          }
+          updateSyncUI('connected', 'Disambungkan');
+        },
+        (err) => {
+          console.error('Ralat onSnapshot:', err);
+          updateSyncUI('offline', 'Luar talian');
+        }
+      );
+    }
+
+    async function saveStateToCloud(force = false) {
+      if (isApplyingRemote && !force) return;
+      if (!db) return;
+      updateSyncUI('syncing', 'Menyegerak');
+      try {
+        const sharedPayload = {
+          years: state.years,
+          profiles: state.profiles
+        };
+        await setDoc(doc(db, 'family_trackers', familyCode), {
+          payload: JSON.stringify(sharedPayload),
+          updatedBy: state.currentRole,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        updateSyncUI('connected', 'Disambungkan');
+      } catch (err) {
+        console.error('Ralat setDoc:', err);
+        updateSyncUI('offline', 'Luar talian');
+      }
+    }
+
+    window.scheduleCloudSave = function() {
+      if (isApplyingRemote || !db) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveStateToCloud(false);
+      }, 600);
+    };
+
+    window.openCloudSyncModal = function() {
+      const activeCfg = getActiveConfig();
+      const currentStatus = document.getElementById('syncStatusText')?.textContent || 'Luar talian';
+      const savedRawCfg = localStorage.getItem(CUSTOM_FB_KEY) || '';
+      openModal('Tetapan Kod Keluarga & Firebase', `
+        <div class="space-y-4 text-xs">
+          <div class="p-3.5 rounded-2xl ${activeCfg ? 'bg-hannahBg/50 border-[#BBD4C3] text-hannahText' : 'bg-butter/60 border-[#E5D399] text-butterText'} border">
+            <p class="font-bold">Status Semasa: ${escapeHtml(currentStatus)}</p>
+            <p class="mt-1 leading-relaxed opacity-90">
+              ${activeCfg
+                ? 'Firebase aktif! Masukkan <strong>Kod Keluarga</strong> yang sama pada peranti Faizal &amp; Hidayah untuk penyegerakan masa nyata.'
+                : 'Belum ada konfigurasi Firebase yang sah. Aplikasi berjalan dalam mod <strong>localStorage</strong>. Tampal JSON konfigurasi Firebase di bawah atau terus dalam kod <code>index.html</code>.'}
+            </p>
+          </div>
+
+          <form onsubmit="window.handleSaveCloudSettings(event)" class="space-y-3">
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Kod Keluarga (Bilik Kongsi)</label>
+              <input id="familyCodeInput" type="text" required value="${escapeHtml(familyCode)}" placeholder="faizal-hidayah-2027"
+                class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealSoft" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-textMain mb-1">Konfigurasi Firebase (Pilihan UI — Format JSON)</label>
+              <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
+                class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-tealSoft">${escapeHtml(savedRawCfg)}</textarea>
+              <p class="mt-1 text-[11px] text-textMuted">Biarkan kosong untuk guna konfigurasi Firebase lalai dalam <code>index.html</code>.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+              <button type="button" onclick="window.clearSavedFirebaseConfig()" class="px-3 py-2 rounded-xl bg-peach/50 text-peachText font-semibold hover:bg-peach">
+                Reset Config UI
+              </button>
+              <div class="flex gap-2">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft font-semibold text-textMuted hover:bg-cream">Tutup</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText font-semibold hover:opacity-90">Simpan &amp; Sambung</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      `);
+    };
+
+    window.handleSaveCloudSettings = async function(e) {
+      e.preventDefault();
+      const code = document.getElementById('familyCodeInput').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const rawCfg = document.getElementById('firebaseConfigInput').value.trim();
+
+      if (!code) {
+        showToast('Sila masukkan kod keluarga yang sah.', 'error');
+        return;
+      }
+      familyCode = code;
+      localStorage.setItem(FAMILY_CODE_KEY, familyCode);
+
+      if (rawCfg) {
+        try {
+          const parsed = JSON.parse(rawCfg);
+          if (!isConfigValid(parsed)) {
+            showToast('JSON konfigurasi Firebase tidak lengkap.', 'error');
+            return;
+          }
+          localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed, null, 2));
+        } catch (err) {
+          showToast('Format JSON tidak sah.', 'error');
+          return;
+        }
+      }
+
+      closeModal();
+      await initFirebase();
+      showToast(`Kod Keluarga dikemas kini: ${familyCode}`);
+    };
+
+    window.clearSavedFirebaseConfig = async function() {
+      localStorage.removeItem(CUSTOM_FB_KEY);
+      closeModal();
+      await initFirebase();
+      showToast('Konfigurasi UI telah ditetapkan semula.');
+    };
+
+    async function initFirebase() {
+      const cfg = getActiveConfig();
+      if (!cfg) {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        db = null;
+        activeConfigKey = null;
+        updateSyncUI('offline', 'Luar talian (Belum setup Firebase)');
+        return;
+      }
+      try {
+        const cfgKey = JSON.stringify(cfg);
+        if (db && activeConfigKey === cfgKey) {
+          subscribeToFamilyDoc();
+          return;
+        }
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        const existingApps = getApps();
+        if (existingApps.length > 0) {
+          await Promise.all(existingApps.map(a => deleteApp(a)));
+        }
+        const app = initializeApp(cfg);
+        db = getFirestore(app);
+        activeConfigKey = cfgKey;
+        subscribeToFamilyDoc();
+      } catch (err) {
+        console.error('Gagal memulakan Firebase:', err);
+        updateSyncUI('offline', 'Luar talian');
+      }
+    }
+
+    initFirebase();
+  </script>
+</body>
+</html>
