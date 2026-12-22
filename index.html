@@ -80,6 +80,49 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
+  <!-- ===================== AUTHENTICATION GATE (PRIVATE ACCESS) ===================== -->
+  <div id="authGate" class="flex-1 flex items-center justify-center p-4 bg-[#FAF8F5]">
+    <div class="w-full max-w-sm bg-surface border border-borderSoft rounded-3xl shadow-soft p-6 sm:p-8 space-y-6 animate-fade-in">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-allBg text-allText flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h1 class="text-lg font-bold text-textMain">Family School Tracker</h1>
+        <p class="text-xs text-textMuted">Private access for Faizal &amp; Hidayah only</p>
+      </div>
+
+      <!-- Checking Session State -->
+      <div id="authLoadingState" class="py-6 text-center space-y-2">
+        <div class="w-6 h-6 mx-auto rounded-full border-2 border-allBg border-t-allText animate-spin"></div>
+        <p class="text-xs text-textMuted">Checking session...</p>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="authLoginForm" onsubmit="window.handleLogin(event)" class="hidden space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-xs font-semibold text-textMain mb-1">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-textMain mb-1">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+        </div>
+        <div id="loginErrorMsg" class="hidden p-3 rounded-xl bg-peach/70 border border-[#E0BFB0] text-xs font-medium text-peachText"></div>
+        <button id="loginSubmitBtn" type="submit"
+          class="w-full py-2.5 rounded-xl bg-textMain text-white text-sm font-semibold hover:opacity-90 transition-smooth shadow-card">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== PROTECTED APP SHELL ===================== -->
+  <div id="appShell" class="hidden flex-1 flex flex-col">
+
   <!-- ===================== MAIN HEADER ===================== -->
   <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-borderSoft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
@@ -146,6 +189,11 @@
             <span>Reminders</span>
             <span id="desktopReminderBadge" class="hidden px-1.5 py-0.5 rounded-full bg-[#C97B7B] text-white text-[10px] font-bold">0</span>
           </button>
+
+          <!-- Sign Out Button -->
+          <button onclick="window.handleLogout()" class="px-3 py-2 rounded-xl bg-peach/60 text-peachText text-xs font-semibold hover:bg-peach transition-smooth shadow-card whitespace-nowrap" title="Sign Out">
+            Sign Out
+          </button>
         </div>
       </div>
 
@@ -207,6 +255,7 @@
   <footer class="border-t border-borderSoft bg-surface/60 py-3 text-center text-xs text-textMuted">
     School Tracker • Faizal &amp; Hidayah
   </footer>
+  </div> <!-- End #appShell -->
 
   <!-- ===================== SIDE REMINDER DRAWER ===================== -->
   <div id="reminderDrawerOverlay" class="fixed inset-0 z-40 hidden bg-textMain/25 backdrop-blur-[2px]" onclick="toggleReminderDrawer(false)"></div>
@@ -344,8 +393,10 @@
     }
 
     // =========================================================================
-    // 2. STARTER DATA FOR 2027 - 2029
+    // 2. CLEAN INITIAL STATE (NO SENSITIVE DATA IN PUBLIC SOURCE CODE)
     // =========================================================================
+    window.isAuthenticated = false;
+
     function createInitialState() {
       return {
         currentYear: '2027',
@@ -357,85 +408,13 @@
         checklistCategoryFilter: 'All',
         reminderFilter: 'Active',
         profiles: {
-          Hannah: {
-            sekolah: 'SK Puchong Utama',
-            darjah: 'Standard 5 (2027)',
-            bajuSekolah: 'Size 34 (Long Sleeve)',
-            seluarKain: 'Size 30 (Navy Blue Skirt)',
-            kasut: 'Size 5 UK / 38 EU (Black)',
-            tudungKafa: 'Size M (White / KAFA Green)',
-            alahanNota: 'Mild dust allergy. Needs a durable water bottle.'
-          },
-          Haleena: {
-            sekolah: 'SK Puchong Utama',
-            darjah: 'Standard 3 (2027)',
-            bajuSekolah: 'Size 30 (Long Sleeve)',
-            seluarKain: 'Size 28 (Navy Blue Skirt)',
-            kasut: 'Size 3 UK / 35 EU (Black)',
-            tudungKafa: 'Size S (White / KAFA Green)',
-            alahanNota: 'No allergies. Likes lavender color.'
-          },
-          Haseena: {
-            sekolah: 'SK Puchong Utama',
-            darjah: 'Standard 1 (2027)',
-            bajuSekolah: 'Size 26 (Long Sleeve)',
-            seluarKain: 'Size 24 (Navy Blue Skirt)',
-            kasut: 'Size 1 UK / 32 EU (Black)',
-            tudungKafa: 'Size XS (White / KAFA Green)',
-            alahanNota: 'Standard 1 (2027 intake). Label name on all belongings.'
-          }
+          Hannah: { sekolah: '', darjah: '', bajuSekolah: '', seluarKain: '', kasut: '', tudungKafa: '', alahanNota: '' },
+          Haleena: { sekolah: '', darjah: '', bajuSekolah: '', seluarKain: '', kasut: '', tudungKafa: '', alahanNota: '' },
+          Haseena: { sekolah: '', darjah: '', bajuSekolah: '', seluarKain: '', kasut: '', tudungKafa: '', alahanNota: '' }
         },
         years: {
           '2027': {
-            budgetTarget: 12000,
-            checklist: [
-              { id: 'c1', child: 'Hannah', category: 'School Uniform', name: 'School Baju Kurung (2 sets)', qtySize: 'Size 34', estPrice: 120, actualPrice: 116, done: true, note: 'Bought at Hari-Hari', updatedBy: 'Hidayah' },
-              { id: 'c2', child: 'Hannah', category: 'Shoes & Socks', name: 'Black School Shoes & Socks (3 pairs)', qtySize: 'Size 38 EU', estPrice: 95, actualPrice: 89, done: true, note: 'Pallas brand', updatedBy: 'Faizal' },
-              { id: 'c3', child: 'Hannah', category: 'Bags & Stationery', name: 'Ergonomic School Bag', qtySize: '1 unit', estPrice: 140, actualPrice: 0, done: false, note: 'Look for lightweight & waterproof', updatedBy: 'Hidayah' },
-              { id: 'c4', child: 'Hannah', category: 'Textbooks & Workbooks', name: 'Activity & Exercise Book Set (Level 2)', qtySize: '1 set', estPrice: 110, actualPrice: 0, done: false, note: 'School bookshop', updatedBy: 'Faizal' },
-              { id: 'c5', child: 'Hannah', category: 'KAFA Supplies', name: 'KAFA Uniform & Green Hijab', qtySize: 'Size 34 / M', estPrice: 85, actualPrice: 82, done: true, note: 'Complete with badge', updatedBy: 'Hidayah' },
-              { id: 'c6', child: 'Haleena', category: 'School Uniform', name: 'Baju Kurung & School Skirt (2 sets)', qtySize: 'Size 30', estPrice: 110, actualPrice: 108, done: true, note: 'Cooling koshibo fabric', updatedBy: 'Hidayah' },
-              { id: 'c7', child: 'Haleena', category: 'Shoes & Socks', name: 'Black Shoes & Black Socks', qtySize: 'Size 35 EU', estPrice: 85, actualPrice: 0, done: false, note: 'Need to try new size', updatedBy: 'Faizal' },
-              { id: 'c8', child: 'Haleena', category: 'Bags & Stationery', name: 'Pencil Case & Color Set', qtySize: '1 set', estPrice: 60, actualPrice: 54, done: true, note: 'Name already labeled', updatedBy: 'Hidayah' },
-              { id: 'c9', child: 'Haleena', category: 'KAFA Supplies', name: 'Standard 3 KAFA Textbooks', qtySize: '1 set', estPrice: 75, actualPrice: 0, done: false, note: 'Waiting for teacher booklist', updatedBy: 'Hidayah' },
-              { id: 'c10', child: 'Haseena', category: 'School Uniform', name: 'Standard 1 School Uniform (3 sets)', qtySize: 'Size 26', estPrice: 150, actualPrice: 145, done: true, note: '3 sets standby', updatedBy: 'Hidayah' },
-              { id: 'c11', child: 'Haseena', category: 'Shoes & Socks', name: 'Velcro School Shoes', qtySize: 'Size 32 EU', estPrice: 70, actualPrice: 0, done: false, note: 'Easy slip-on style', updatedBy: 'Faizal' },
-              { id: 'c12', child: 'Haseena', category: 'Bags & Stationery', name: 'Lightweight Bag & Basic Stationery', qtySize: '1 set', estPrice: 130, actualPrice: 0, done: false, note: 'Include name stickers', updatedBy: 'Hidayah' },
-              { id: 'c13', child: 'Haseena', category: 'Others', name: 'Lunch Box & Water Bottle', qtySize: '1 set', estPrice: 65, actualPrice: 58, done: true, note: 'BPA-free', updatedBy: 'Faizal' }
-            ],
-            fees: [
-              { id: 'f1', child: 'Hannah', category: 'Tuition', name: 'Math & Science Tuition', frequency: 'bulanan', amount: 150, note: 'Pusat Tuisyen Bijak', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-03' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-02' } } },
-              { id: 'f2', child: 'Haleena', category: 'Tuition', name: 'English & BM Tuition', frequency: 'bulanan', amount: 120, note: 'Tue/Thu evening class', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-04' } } },
-              { id: 'f3', child: 'All', category: 'Transportation', name: 'School Van (Hannah, Haleena & Haseena)', frequency: 'bulanan', amount: 300, note: 'Driver: Pak Cik Rahman (RM100 x 3)', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-02' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-01' } } },
-              { id: 'f4', child: 'Hannah', category: 'KAFA Fees', name: 'Monthly KAFA Fee', frequency: 'bulanan', amount: 80, note: 'Pay before 5th', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
-              { id: 'f5', child: 'Haleena', category: 'KAFA Fees', name: 'Monthly KAFA Fee', frequency: 'bulanan', amount: 80, note: 'Pay before 5th', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
-              { id: 'f6', child: 'Haseena', category: 'KAFA Fees', name: 'Monthly KAFA Fee', frequency: 'bulanan', amount: 80, note: 'Pay before 5th', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
-              { id: 'f7', child: 'All', category: 'PTA / PIBG Fund', name: 'Family PIBG Contribution (1 Household)', frequency: 'tahunan', amount: 100, note: 'Pay during AGM', payments: { Annual: { paid: true, by: 'Faizal', date: '2027-01-12' } } },
-              { id: 'f8', child: 'Haseena', category: 'KAFA Fees', name: 'Standard 1 Annual KAFA Registration', frequency: 'tahunan', amount: 180, note: 'Includes student card & folder', payments: { Annual: { paid: true, by: 'Hidayah', date: '2026-12-20' } } },
-              { id: 'f9', child: 'Hannah', category: 'Others', name: 'Co-op Fee & Takaful Insurance', frequency: 'tahunan', amount: 65, note: 'Paid via class teacher', payments: {} },
-              { id: 'f10', child: 'Haleena', category: 'Others', name: 'Sports & School Trip Fee', frequency: 'tahunan', amount: 90, note: 'Early year estimate', payments: {} }
-            ],
-            reminders: [
-              { id: 'r1', title: 'Haseena Standard 1 Orientation', details: 'Bring birth certificate copy, health booklet, and school confirmation form. Starts at 8:30 AM in the hall.', date: '2027-01-02', child: 'Haseena', priority: 'Urgent', author: 'Hidayah', updatedAt: '2026-12-20 09:15', pinned: true, done: false },
-              { id: 'r2', title: 'Pay School Van (Pak Cik Rahman)', details: 'Transfer RM300 for January van fare for all three kids before school starts.', date: '2027-01-03', child: 'All', priority: 'Important', author: 'Faizal', updatedAt: '2026-12-21 14:30', pinned: true, done: false },
-              { id: 'r3', title: 'Buy School Shoes for Haleena & Haseena', details: 'Go this weekend. Remember to bring socks to test fit.', date: '2026-12-27', child: 'Haleena', priority: 'Important', author: 'Hidayah', updatedAt: '2026-12-21 18:05', pinned: false, done: false },
-              { id: 'r4', title: 'Collect Hannah Textbooks', details: 'Check all SPBT textbooks and wrap them with clear plastic covers.', date: '2027-01-04', child: 'Hannah', priority: 'Normal', author: 'Faizal', updatedAt: '2026-12-19 11:00', pinned: false, done: true }
-            ]
-          },
-          '2028': {
-            budgetTarget: 12500,
-            checklist: [
-              { id: 'c28_1', child: 'All', category: 'School Uniform', name: 'Check & Replenish 2028 School Uniforms', qtySize: 'Based on current size', estPrice: 350, actualPrice: 0, done: false, note: 'Early planning', updatedBy: 'Faizal' }
-            ],
-            fees: [
-              { id: 'f28_1', child: 'All', category: 'PTA / PIBG Fund', name: '2028 PIBG Contribution', frequency: 'tahunan', amount: 100, note: '', payments: {} }
-            ],
-            reminders: [
-              { id: 'r28_1', title: 'Review Hannah Tuition Schedule (Standard 6)', details: 'Early preparation for final primary school year.', date: '2027-12-10', child: 'Hannah', priority: 'Important', author: 'Faizal', updatedAt: '2026-12-20 10:00', pinned: true, done: false }
-            ]
-          },
-          '2029': {
-            budgetTarget: 13500,
+            budgetTarget: 0,
             checklist: [],
             fees: [],
             reminders: []
@@ -445,6 +424,7 @@
     }
 
     function loadLocalState() {
+      if (!window.isAuthenticated) return createInitialState();
       try {
         const raw = localStorage.getItem(LOCAL_STATE_KEY);
         if (raw) {
@@ -470,6 +450,7 @@
     }
 
     function saveLocalState() {
+      if (!window.isAuthenticated) return;
       try {
         localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -477,7 +458,7 @@
       }
     }
 
-    let state = loadLocalState();
+    let state = createInitialState();
 
     // =========================================================================
     // 3. HELPER UTILITIES
@@ -1713,6 +1694,7 @@
     // 11. FULL RENDER
     // =========================================================================
     function renderAll(shouldSync = true) {
+      if (!window.isAuthenticated) return;
       renderHeaderControls();
       renderDashboard();
       renderChecklist();
@@ -1724,13 +1706,10 @@
         window.scheduleCloudSave();
       }
     }
-
-    window.addEventListener('DOMContentLoaded', () => renderAll(false));
   </script>
 
-  <!-- ===================== FIREBASE v10 CLOUD SYNC (GITHUB PAGES READY) ===================== -->
+  <!-- ===================== FIREBASE v10 AUTH + CLOUD SYNC (GITHUB PAGES READY) ===================== -->
   <script type="module">
-    // Your Firebase project configuration (can also be overridden via the "Family Code" modal)
     const firebaseConfig = {
       apiKey: "AIzaSyCmFpEPaOpO1C-T1X2WUeJcnPFISEtxFLY",
       authDomain: "school-tracker-ed098.firebaseapp.com",
@@ -1741,15 +1720,19 @@
     };
 
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const FAMILY_CODE_KEY = 'tracker_persekolahan_family_code';
     const CUSTOM_FB_KEY = 'tracker_persekolahan_firebase_config';
 
+    let auth = null;
     let db = null;
+    let currentUser = null;
     let activeConfigKey = null;
     let familyCode = localStorage.getItem(FAMILY_CODE_KEY) || 'faizal-hidayah-2027';
     let unsubscribeSnapshot = null;
+    let unsubscribeAuth = null;
     let isApplyingRemote = false;
     let saveTimer = null;
 
@@ -1773,6 +1756,86 @@
       return null;
     }
 
+    function showAuthGate(loading = false) {
+      document.getElementById('appShell')?.classList.add('hidden');
+      document.getElementById('authGate')?.classList.remove('hidden');
+      document.getElementById('authLoadingState')?.classList.toggle('hidden', !loading);
+      document.getElementById('authLoginForm')?.classList.toggle('hidden', loading);
+    }
+
+    function showAppShell() {
+      document.getElementById('authGate')?.classList.add('hidden');
+      document.getElementById('appShell')?.classList.remove('hidden');
+    }
+
+    function setLoginError(msg) {
+      const box = document.getElementById('loginErrorMsg');
+      if (!box) return;
+      if (msg) {
+        box.textContent = msg;
+        box.classList.remove('hidden');
+      } else {
+        box.textContent = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    window.handleLogin = async function(e) {
+      e.preventDefault();
+      if (!auth) {
+        setLoginError('Firebase Auth is not initialized.');
+        return;
+      }
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+
+      setLoginError('');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('loginPassword').value = '';
+      } catch (err) {
+        console.error('Login error:', err);
+        const code = err?.code || '';
+        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+          setLoginError('Invalid email or password. Access is restricted to Faizal & Hidayah.');
+        } else if (code === 'auth/too-many-requests') {
+          setLoginError('Too many failed attempts. Please wait a moment and try again.');
+        } else {
+          setLoginError('Sign in failed. Please check your credentials and connection.');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    };
+
+    window.handleLogout = async function() {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        showToast('Signed out safely.');
+      } catch (err) {
+        console.error('Sign out error:', err);
+        showToast('Failed to sign out.', 'error');
+      }
+    };
+
+    window.resetAllCloudData = async function() {
+      if (!confirm('Reset all school prep items, fees, reminders, and profiles to empty? This cannot be undone.')) return;
+      state = createInitialState();
+      if (currentUser?.email?.toLowerCase().includes('hidayah')) {
+        state.currentRole = 'Hidayah';
+      }
+      closeModal();
+      renderAll(false);
+      await saveStateToCloud(true);
+      showToast('All data has been reset.');
+    };
+
     function updateSyncUI(status, text) {
       const dot = document.getElementById('syncStatusDot');
       const label = document.getElementById('syncStatusText');
@@ -1788,7 +1851,7 @@
     }
 
     function subscribeToFamilyDoc() {
-      if (!db) return;
+      if (!db || !currentUser) return;
       if (unsubscribeSnapshot) {
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
@@ -1831,14 +1894,18 @@
         },
         (err) => {
           console.error('onSnapshot error:', err);
-          updateSyncUI('offline', 'Offline');
+          if (err?.code === 'permission-denied') {
+            updateSyncUI('offline', 'Access denied');
+            showToast('Your account is not authorized to access this family data.', 'error');
+          } else {
+            updateSyncUI('offline', 'Offline');
+          }
         }
       );
     }
 
     async function saveStateToCloud(force = false) {
-      if (isApplyingRemote && !force) return;
-      if (!db) return;
+      if ((isApplyingRemote && !force) || !db || !currentUser) return;
       updateSyncUI('syncing', 'Syncing...');
       try {
         const sharedPayload = {
@@ -1848,6 +1915,7 @@
         await setDoc(doc(db, 'family_trackers', familyCode), {
           payload: JSON.stringify(sharedPayload),
           updatedBy: state.currentRole,
+          updatedByEmail: currentUser.email || '',
           updatedAt: new Date().toISOString()
         }, { merge: true });
         updateSyncUI('connected', 'Connected');
@@ -1858,7 +1926,7 @@
     }
 
     window.scheduleCloudSave = function() {
-      if (isApplyingRemote || !db) return;
+      if (isApplyingRemote || !db || !currentUser) return;
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         saveStateToCloud(false);
@@ -1869,14 +1937,13 @@
       const activeCfg = getActiveConfig();
       const currentStatus = document.getElementById('syncStatusText')?.textContent || 'Offline';
       const savedRawCfg = localStorage.getItem(CUSTOM_FB_KEY) || '';
-      openModal('Family Code & Firebase Settings', `
+      openModal('Family Code & Account Settings', `
         <div class="space-y-4 text-xs">
-          <div class="p-3.5 rounded-2xl ${activeCfg ? 'bg-hannahBg/50 border-[#BBD4C3] text-hannahText' : 'bg-butter/60 border-[#E5D399] text-butterText'} border">
-            <p class="font-bold">Current Status: ${escapeHtml(currentStatus)}</p>
-            <p class="mt-1 leading-relaxed opacity-90">
-              ${activeCfg
-                ? 'Firebase is active! Use the same <strong>Family Code</strong> on Faizal &amp; Hidayah\'s devices for realtime sync.'
-                : 'No valid Firebase config found. Running in <strong>localStorage</strong> mode. Paste Firebase JSON below or update <code>index.html</code>.'}
+          <div class="p-3.5 rounded-2xl ${activeCfg ? 'bg-hannahBg/50 border-[#BBD4C3] text-hannahText' : 'bg-butter/60 border-[#E5D399] text-butterText'} border space-y-1">
+            <p class="font-bold">Status: ${escapeHtml(currentStatus)}</p>
+            <p class="opacity-90">Signed in as: <strong>${escapeHtml(currentUser?.email || '-')}</strong></p>
+            <p class="leading-relaxed opacity-90">
+              Use the same <strong>Family Code</strong> on Faizal &amp; Hidayah's devices for realtime sync.
             </p>
           </div>
 
@@ -1889,14 +1956,14 @@
 
             <div>
               <label class="block font-semibold text-textMain mb-1">Firebase Config (Optional UI Override — JSON)</label>
-              <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
+              <textarea id="firebaseConfigInput" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
                 class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-tealSoft">${escapeHtml(savedRawCfg)}</textarea>
               <p class="mt-1 text-[11px] text-textMuted">Leave blank to use the default Firebase config in <code>index.html</code>.</p>
             </div>
 
-            <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
-              <button type="button" onclick="window.clearSavedFirebaseConfig()" class="px-3 py-2 rounded-xl bg-peach/50 text-peachText font-semibold hover:bg-peach">
-                Reset UI Config
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-borderSoft">
+              <button type="button" onclick="window.resetAllCloudData()" class="px-3 py-2 rounded-xl bg-peach/60 text-peachText font-semibold hover:bg-peach">
+                Reset All Data
               </button>
               <div class="flex gap-2">
                 <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft font-semibold text-textMuted hover:bg-cream">Close</button>
@@ -1953,32 +2020,70 @@
           unsubscribeSnapshot();
           unsubscribeSnapshot = null;
         }
+        if (unsubscribeAuth) {
+          unsubscribeAuth();
+          unsubscribeAuth = null;
+        }
         db = null;
+        auth = null;
+        currentUser = null;
         activeConfigKey = null;
-        updateSyncUI('offline', 'Offline (Firebase not configured)');
+        showAuthGate(false);
+        setLoginError('Firebase is not configured.');
         return;
       }
       try {
         const cfgKey = JSON.stringify(cfg);
-        if (db && activeConfigKey === cfgKey) {
-          subscribeToFamilyDoc();
+        if (db && auth && activeConfigKey === cfgKey) {
+          if (currentUser) subscribeToFamilyDoc();
           return;
         }
         if (unsubscribeSnapshot) {
           unsubscribeSnapshot();
           unsubscribeSnapshot = null;
         }
+        if (unsubscribeAuth) {
+          unsubscribeAuth();
+          unsubscribeAuth = null;
+        }
         const existingApps = getApps();
         if (existingApps.length > 0) {
           await Promise.all(existingApps.map(a => deleteApp(a)));
         }
         const app = initializeApp(cfg);
+        auth = getAuth(app);
         db = getFirestore(app);
         activeConfigKey = cfgKey;
-        subscribeToFamilyDoc();
+
+        showAuthGate(true);
+        unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (user) {
+            window.isAuthenticated = true;
+            state = loadLocalState();
+            if (user.email?.toLowerCase().includes('hidayah')) {
+              state.currentRole = 'Hidayah';
+            } else {
+              state.currentRole = 'Faizal';
+            }
+            showAppShell();
+            renderAll(false);
+            subscribeToFamilyDoc();
+          } else {
+            window.isAuthenticated = false;
+            if (unsubscribeSnapshot) {
+              unsubscribeSnapshot();
+              unsubscribeSnapshot = null;
+            }
+            localStorage.removeItem(LOCAL_STATE_KEY);
+            state = createInitialState();
+            showAuthGate(false);
+          }
+        });
       } catch (err) {
         console.error('Failed to initialize Firebase:', err);
-        updateSyncUI('offline', 'Offline');
+        showAuthGate(false);
+        setLoginError('Failed to connect to Firebase.');
       }
     }
 
