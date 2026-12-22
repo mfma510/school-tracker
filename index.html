@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tracker Persekolahan Anak-anak — Faizal &amp; Hidayah</title>
-  <!-- Fon Plus Jakarta Sans & Inter -->
+  <title>Family School Tracker — Faizal &amp; Hidayah</title>
+  <!-- Plus Jakarta Sans & Inter Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -80,12 +80,12 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- ===================== HEADER UTAMA ===================== -->
+  <!-- ===================== MAIN HEADER ===================== -->
   <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-borderSoft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <!-- Baris Atas: Jenama + Tahun + Status Cloud + Peranan -->
+      <!-- Top Row: Brand + Year + Cloud Status + Role -->
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- Tajuk -->
+        <!-- Title -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-allBg text-allText flex items-center justify-center shadow-sm shrink-0">
@@ -95,14 +95,14 @@
             </div>
             <div>
               <h1 class="text-base sm:text-lg font-bold tracking-tight text-textMain leading-tight">
-                Tracker Persekolahan Anak-anak
+                Family School Tracker
               </h1>
               <p class="text-xs text-textMuted">Hannah • Haleena • Haseena</p>
             </div>
           </div>
 
-          <!-- Butang Reminder Sisi (Mobile) -->
-          <button onclick="toggleReminderDrawer(true)" class="md:hidden relative p-2.5 rounded-xl bg-butter text-butterText hover:opacity-90 transition-smooth" title="Reminder Kongsi">
+          <!-- Side Reminder Button (Mobile) -->
+          <button onclick="toggleReminderDrawer(true)" class="md:hidden relative p-2.5 rounded-xl bg-butter text-butterText hover:opacity-90 transition-smooth" title="Shared Reminders">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
@@ -110,26 +110,26 @@
           </button>
         </div>
 
-        <!-- Kawalan Tahun, Status Firebase, Peranan & Reminder -->
+        <!-- Year, Firebase Status, Role & Reminder Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Pemilih Tahun -->
+          <!-- Year Selector -->
           <div class="flex items-center bg-surface border border-borderSoft rounded-xl p-1 shadow-card">
-            <label for="yearSelect" class="sr-only">Pilih Tahun</label>
+            <label for="yearSelect" class="sr-only">Select Year</label>
             <select id="yearSelect" onchange="changeYear(this.value)" class="bg-transparent text-sm font-semibold text-textMain pl-2.5 pr-1 py-1 focus:outline-none cursor-pointer">
             </select>
             <button onclick="openAddYearModal()" class="ml-1 px-2.5 py-1 rounded-lg bg-tealSoft text-tealText text-xs font-semibold hover:opacity-85 transition-smooth whitespace-nowrap">
-              + Tahun
+              + Year
             </button>
           </div>
 
-          <!-- Penunjuk Status Simpanan Awan (Firebase Cloud Sync) -->
-          <button onclick="openCloudSyncModal()" id="syncStatusBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-borderSoft text-xs font-semibold text-textMuted shadow-card hover:bg-cream transition-smooth" title="Tetapan Kod Keluarga &amp; Firebase">
+          <!-- Cloud Sync Status Indicator (Firebase Cloud Sync) -->
+          <button onclick="openCloudSyncModal()" id="syncStatusBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-borderSoft text-xs font-semibold text-textMuted shadow-card hover:bg-cream transition-smooth" title="Family Code &amp; Firebase Settings">
             <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#C4A543]"></span>
-            <span id="syncStatusText" class="whitespace-nowrap">Memulakan...</span>
+            <span id="syncStatusText" class="whitespace-nowrap">Initializing...</span>
           </button>
 
-          <!-- Penukar Peranan Pantas (Faizal / Hidayah) -->
-          <div class="flex items-center bg-surface border border-borderSoft rounded-xl p-1 shadow-card" role="group" aria-label="Pilih Peranan">
+          <!-- Quick Role Switcher (Faizal / Hidayah) -->
+          <div class="flex items-center bg-surface border border-borderSoft rounded-xl p-1 shadow-card" role="group" aria-label="Select Role">
             <button id="roleFaizalBtn" onclick="setRole('Faizal')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-smooth">
               Faizal
             </button>
@@ -138,56 +138,56 @@
             </button>
           </div>
 
-          <!-- Butang Reminder Sisi (Desktop) -->
+          <!-- Side Reminder Button (Desktop) -->
           <button onclick="toggleReminderDrawer(true)" class="hidden md:flex items-center gap-1.5 relative px-3 py-2 rounded-xl bg-butter text-butterText text-xs font-semibold hover:opacity-90 transition-smooth shadow-card">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
-            <span>Reminder</span>
+            <span>Reminders</span>
             <span id="desktopReminderBadge" class="hidden px-1.5 py-0.5 rounded-full bg-[#C97B7B] text-white text-[10px] font-bold">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Baris Bawah: Penapis Anak & Navigasi Tab -->
+      <!-- Bottom Row: Child Filter & Tab Navigation -->
       <div class="mt-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="childFilterBar"></div>
 
         <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar bg-surface border border-borderSoft p-1 rounded-2xl shadow-card">
           <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
-            Ringkasan
+            Overview
           </button>
           <button data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
-            Persiapan Sekolah
+            School Prep
           </button>
           <button data-tab="fees" onclick="switchTab('fees')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
-            Yuran &amp; Komitmen
+            Fees &amp; Bills
           </button>
           <button data-tab="reminders" onclick="switchTab('reminders')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
-            Nota &amp; Reminder
+            Notes &amp; Reminders
           </button>
           <button data-tab="profiles" onclick="switchTab('profiles')" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-smooth">
-            Profil &amp; Saiz
+            Profiles &amp; Sizes
           </button>
         </nav>
       </div>
     </div>
   </header>
 
-  <!-- ===================== KANDUNGAN UTAMA ===================== -->
+  <!-- ===================== MAIN CONTENT ===================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
-    <!-- Banner Peranan Aktif & Eksport/Sandaran -->
+    <!-- Active Role & Export/Backup Banner -->
     <div class="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-textMuted bg-surface/80 border border-borderSoft rounded-2xl px-4 py-2.5 shadow-card">
       <div class="flex items-center gap-2">
         <span id="roleIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-[#8EAEC0]"></span>
-        <span>Peranan aktif: <strong id="roleIndicatorText" class="text-textMain">Faizal</strong> • Tahun: <strong id="activeYearLabel" class="text-textMain">2027</strong></span>
+        <span>Active role: <strong id="roleIndicatorText" class="text-textMain">Faizal</strong> • Year: <strong id="activeYearLabel" class="text-textMain">2027</strong></span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="exportCSV()" class="px-2.5 py-1 rounded-lg bg-cream border border-borderSoft text-textMain font-medium hover:bg-allBg/50 transition-smooth">
-          Eksport CSV
+          Export CSV
         </button>
         <button onclick="exportJSON()" class="px-2.5 py-1 rounded-lg bg-cream border border-borderSoft text-textMain font-medium hover:bg-hannahBg/50 transition-smooth">
-          Sandar JSON
+          Backup JSON
         </button>
         <label class="px-2.5 py-1 rounded-lg bg-cream border border-borderSoft text-textMain font-medium hover:bg-haleenaBg/50 transition-smooth cursor-pointer">
           Import JSON
@@ -203,18 +203,18 @@
     <section id="tab-profiles" class="tab-content hidden animate-fade-in space-y-5"></section>
   </main>
 
-  <!-- ===================== FOOTER RINGKAS ===================== -->
-  <footer class="border-t border-borderSoft bg-surface/60 py-4 text-center text-xs text-textMuted">
-    Tracker Persekolahan Anak-anak • Kegunaan Keluarga Faizal &amp; Hidayah (Hannah, Haleena &amp; Haseena)
+  <!-- ===================== COMPACT FOOTER ===================== -->
+  <footer class="border-t border-borderSoft bg-surface/60 py-3 text-center text-xs text-textMuted">
+    School Tracker • Faizal &amp; Hidayah
   </footer>
 
-  <!-- ===================== DRAWER REMINDER SISI ===================== -->
+  <!-- ===================== SIDE REMINDER DRAWER ===================== -->
   <div id="reminderDrawerOverlay" class="fixed inset-0 z-40 hidden bg-textMain/25 backdrop-blur-[2px]" onclick="toggleReminderDrawer(false)"></div>
   <aside id="reminderDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream border-l border-borderSoft shadow-2xl hidden flex-col">
     <div class="px-5 py-4 bg-surface border-b border-borderSoft flex items-center justify-between">
       <div>
-        <h2 class="text-base font-bold text-textMain">Panel Reminder Kongsi</h2>
-        <p class="text-xs text-textMuted">Nota pantas antara Faizal &amp; Hidayah</p>
+        <h2 class="text-base font-bold text-textMain">Shared Reminders</h2>
+        <p class="text-xs text-textMuted">Quick notes between Faizal &amp; Hidayah</p>
       </div>
       <button onclick="toggleReminderDrawer(false)" class="p-2 rounded-xl bg-cream text-textMuted hover:text-textMain transition-smooth">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -224,17 +224,17 @@
     </div>
     <div class="p-4 border-b border-borderSoft bg-surface/60">
       <button onclick="toggleReminderDrawer(false); openReminderModal();" class="w-full py-2.5 rounded-xl bg-butter text-butterText font-semibold text-sm hover:opacity-90 transition-smooth">
-        + Tambah Reminder Baharu
+        + Add New Reminder
       </button>
     </div>
     <div id="drawerReminderList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
   </aside>
 
-  <!-- ===================== MODAL UMUM ===================== -->
+  <!-- ===================== COMMON MODAL ===================== -->
   <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-textMain/30 backdrop-blur-[2px]">
     <div id="modalCard" class="bg-surface border border-borderSoft rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
       <div class="px-5 py-4 border-b border-borderSoft flex items-center justify-between bg-cream/60">
-        <h3 id="modalTitle" class="text-base font-bold text-textMain">Tajuk</h3>
+        <h3 id="modalTitle" class="text-base font-bold text-textMain">Title</h3>
         <button onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-borderSoft/60 text-textMuted hover:text-textMain transition-smooth">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -245,34 +245,52 @@
     </div>
   </div>
 
-  <!-- ===================== TOAST NOTIFIKASI ===================== -->
+  <!-- ===================== TOAST NOTIFICATIONS ===================== -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ===================== JAVASCRIPT LOGIK UTAMA ===================== -->
+  <!-- ===================== MAIN JAVASCRIPT LOGIC ===================== -->
   <script>
     // =========================================================================
-    // 1. KONFIGURASI & IDENTITI WARNA PASTEL
+    // 1. CONFIGURATION & PASTEL COLOR IDENTITY
     // =========================================================================
     const LOCAL_STATE_KEY = 'tracker_persekolahan_state_v2';
     const CHILDREN = ['Hannah', 'Haleena', 'Haseena'];
-    const MONTHS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const LEGACY_MONTH_MAP = { Mac: 'Mar', Mei: 'May', Ogo: 'Aug', Okt: 'Oct', Dis: 'Dec', Tahunan: 'Annual' };
+    const LEGACY_CATEGORY_MAP = {
+      'Pakaian Seragam': 'School Uniform',
+      'Kasut & Stokin': 'Shoes & Socks',
+      'Beg & Alat Tulis': 'Bags & Stationery',
+      'Buku Teks & Kerja': 'Textbooks & Workbooks',
+      'Keperluan KAFA': 'KAFA Supplies',
+      'Lain-lain': 'Others',
+      'Tuisyen': 'Tuition',
+      'Yuran KAFA': 'KAFA Fees',
+      'Duit PIBG': 'PTA / PIBG Fund'
+    };
+    const LEGACY_PRIORITY_MAP = {
+      'Biasa': 'Normal',
+      'Penting': 'Important',
+      'Segera': 'Urgent'
+    };
     const CHECKLIST_CATEGORIES = [
-      'Pakaian Seragam',
-      'Kasut & Stokin',
-      'Beg & Alat Tulis',
-      'Buku Teks & Kerja',
-      'Keperluan KAFA',
-      'Lain-lain'
+      'School Uniform',
+      'Shoes & Socks',
+      'Bags & Stationery',
+      'Textbooks & Workbooks',
+      'KAFA Supplies',
+      'Others'
     ];
     const FEE_CATEGORIES = [
-      'Tuisyen',
+      'Tuition',
       'Transportation',
-      'Yuran KAFA',
-      'Duit PIBG',
-      'Lain-lain'
+      'KAFA Fees',
+      'PTA / PIBG Fund',
+      'Others'
     ];
 
     const CHILD_STYLES = {
+      'All':     { bg: 'bg-allBg',     text: 'text-allText',     bar: '#8EAEC0' },
       'Semua':   { bg: 'bg-allBg',     text: 'text-allText',     bar: '#8EAEC0' },
       'Hannah':  { bg: 'bg-hannahBg',  text: 'text-hannahText',  bar: '#7CA88A' },
       'Haleena': { bg: 'bg-haleenaBg', text: 'text-haleenaText', bar: '#9F8EC0' },
@@ -280,100 +298,140 @@
     };
 
     const PRIORITY_STYLES = {
-      'Biasa':   { bg: 'bg-tealSoft', text: 'text-tealText' },
-      'Penting': { bg: 'bg-butter',   text: 'text-butterText' },
-      'Segera':  { bg: 'bg-peach',    text: 'text-peachText' }
+      'Normal':    { bg: 'bg-tealSoft', text: 'text-tealText' },
+      'Important': { bg: 'bg-butter',   text: 'text-butterText' },
+      'Urgent':    { bg: 'bg-peach',    text: 'text-peachText' },
+      'Biasa':     { bg: 'bg-tealSoft', text: 'text-tealText' },
+      'Penting':   { bg: 'bg-butter',   text: 'text-butterText' },
+      'Segera':    { bg: 'bg-peach',    text: 'text-peachText' }
     };
 
+    function normalizeSharedData(data) {
+      if (!data || !data.years) return data;
+      const mapChild = (c) => (c === 'Semua' ? 'All' : c);
+      const mapCat = (c) => LEGACY_CATEGORY_MAP[c] || c;
+      const mapPriority = (p) => LEGACY_PRIORITY_MAP[p] || p;
+
+      Object.values(data.years).forEach(yd => {
+        if (Array.isArray(yd.checklist)) {
+          yd.checklist.forEach(item => {
+            item.child = mapChild(item.child);
+            item.category = mapCat(item.category);
+          });
+        }
+        if (Array.isArray(yd.fees)) {
+          yd.fees.forEach(fee => {
+            fee.child = mapChild(fee.child);
+            fee.category = mapCat(fee.category);
+            if (fee.payments && typeof fee.payments === 'object') {
+              Object.entries(LEGACY_MONTH_MAP).forEach(([oldKey, newKey]) => {
+                if (fee.payments[oldKey] && !fee.payments[newKey]) {
+                  fee.payments[newKey] = fee.payments[oldKey];
+                  delete fee.payments[oldKey];
+                }
+              });
+            }
+          });
+        }
+        if (Array.isArray(yd.reminders)) {
+          yd.reminders.forEach(r => {
+            r.child = mapChild(r.child);
+            r.priority = mapPriority(r.priority);
+          });
+        }
+      });
+      return data;
+    }
+
     // =========================================================================
-    // 2. DATA CONTOH (STARTER DATA) UNTUK 2027 - 2029
+    // 2. STARTER DATA FOR 2027 - 2029
     // =========================================================================
     function createInitialState() {
       return {
         currentYear: '2027',
         currentRole: 'Faizal',
-        selectedChild: 'Semua',
+        selectedChild: 'All',
         activeTab: 'dashboard',
         checklistSearch: '',
-        checklistStatusFilter: 'Semua',
-        checklistCategoryFilter: 'Semua',
-        reminderFilter: 'Aktif',
+        checklistStatusFilter: 'All',
+        checklistCategoryFilter: 'All',
+        reminderFilter: 'Active',
         profiles: {
           Hannah: {
             sekolah: 'SK Puchong Utama',
-            darjah: 'Darjah 5 (2027)',
-            bajuSekolah: 'Saiz 34 (Lengan Panjang)',
-            seluarKain: 'Saiz 30 (Kain Biru Gelap)',
-            kasut: 'Saiz 5 UK / 38 EU (Hitam)',
-            tudungKafa: 'Saiz M (Putih / Hijau KAFA)',
-            alahanNota: 'Alahan ringan habuk. Perlukan botol air tahan lasak.'
+            darjah: 'Standard 5 (2027)',
+            bajuSekolah: 'Size 34 (Long Sleeve)',
+            seluarKain: 'Size 30 (Navy Blue Skirt)',
+            kasut: 'Size 5 UK / 38 EU (Black)',
+            tudungKafa: 'Size M (White / KAFA Green)',
+            alahanNota: 'Mild dust allergy. Needs a durable water bottle.'
           },
           Haleena: {
             sekolah: 'SK Puchong Utama',
-            darjah: 'Darjah 3 (2027)',
-            bajuSekolah: 'Saiz 30 (Lengan Panjang)',
-            seluarKain: 'Saiz 28 (Kain Biru Gelap)',
-            kasut: 'Saiz 3 UK / 35 EU (Hitam)',
-            tudungKafa: 'Saiz S (Putih / Hijau KAFA)',
-            alahanNota: 'Tiada alahan. Suka warna lavender.'
+            darjah: 'Standard 3 (2027)',
+            bajuSekolah: 'Size 30 (Long Sleeve)',
+            seluarKain: 'Size 28 (Navy Blue Skirt)',
+            kasut: 'Size 3 UK / 35 EU (Black)',
+            tudungKafa: 'Size S (White / KAFA Green)',
+            alahanNota: 'No allergies. Likes lavender color.'
           },
           Haseena: {
             sekolah: 'SK Puchong Utama',
-            darjah: 'Darjah 1 (2027)',
-            bajuSekolah: 'Saiz 26 (Lengan Panjang)',
-            seluarKain: 'Saiz 24 (Kain Biru Gelap)',
-            kasut: 'Saiz 1 UK / 32 EU (Hitam)',
-            tudungKafa: 'Saiz XS (Putih / Hijau KAFA)',
-            alahanNota: 'Tahun 1 sesi 2027. Perlu label nama pada semua barang.'
+            darjah: 'Standard 1 (2027)',
+            bajuSekolah: 'Size 26 (Long Sleeve)',
+            seluarKain: 'Size 24 (Navy Blue Skirt)',
+            kasut: 'Size 1 UK / 32 EU (Black)',
+            tudungKafa: 'Size XS (White / KAFA Green)',
+            alahanNota: 'Standard 1 (2027 intake). Label name on all belongings.'
           }
         },
         years: {
           '2027': {
             budgetTarget: 12000,
             checklist: [
-              { id: 'c1', child: 'Hannah', category: 'Pakaian Seragam', name: 'Baju Kurung Sekolah (2 pasang)', qtySize: 'Saiz 34', estPrice: 120, actualPrice: 116, done: true, note: 'Beli di Hari-Hari', updatedBy: 'Hidayah' },
-              { id: 'c2', child: 'Hannah', category: 'Kasut & Stokin', name: 'Kasut Sekolah Hitam & Stokin (3 pasang)', qtySize: 'Saiz 38 EU', estPrice: 95, actualPrice: 89, done: true, note: 'Jenama Pallas', updatedBy: 'Faizal' },
-              { id: 'c3', child: 'Hannah', category: 'Beg & Alat Tulis', name: 'Beg Sekolah Ergonomik', qtySize: '1 unit', estPrice: 140, actualPrice: 0, done: false, note: 'Cari yang ringan & kalis air', updatedBy: 'Hidayah' },
-              { id: 'c4', child: 'Hannah', category: 'Buku Teks & Kerja', name: 'Set Buku Aktiviti & Latihan Tahap 2', qtySize: '1 set', estPrice: 110, actualPrice: 0, done: false, note: 'Kedai buku sekolah', updatedBy: 'Faizal' },
-              { id: 'c5', child: 'Hannah', category: 'Keperluan KAFA', name: 'Baju Uniform KAFA & Tudung Hijau', qtySize: 'Saiz 34 / M', estPrice: 85, actualPrice: 82, done: true, note: 'Lengkap dengan lencana', updatedBy: 'Hidayah' },
-              { id: 'c6', child: 'Haleena', category: 'Pakaian Seragam', name: 'Baju Kurung & Kain Sekolah (2 pasang)', qtySize: 'Saiz 30', estPrice: 110, actualPrice: 108, done: true, note: 'Kain koshibo sejuk', updatedBy: 'Hidayah' },
-              { id: 'c7', child: 'Haleena', category: 'Kasut & Stokin', name: 'Kasut Hitam & Stokin Hitam', qtySize: 'Saiz 35 EU', estPrice: 85, actualPrice: 0, done: false, note: 'Belum cuba saiz baru', updatedBy: 'Faizal' },
-              { id: 'c8', child: 'Haleena', category: 'Beg & Alat Tulis', name: 'Kotak Pensel & Set Warna', qtySize: '1 set', estPrice: 60, actualPrice: 54, done: true, note: 'Sudah label nama', updatedBy: 'Hidayah' },
-              { id: 'c9', child: 'Haleena', category: 'Keperluan KAFA', name: 'Buku Teks & Kitab KAFA Darjah 3', qtySize: '1 set', estPrice: 75, actualPrice: 0, done: false, note: 'Tunggu senarai ustazah', updatedBy: 'Hidayah' },
-              { id: 'c10', child: 'Haseena', category: 'Pakaian Seragam', name: 'Baju Sekolah Tahun 1 (3 pasang)', qtySize: 'Saiz 26', estPrice: 150, actualPrice: 145, done: true, note: 'Standby 3 pasang', updatedBy: 'Hidayah' },
-              { id: 'c11', child: 'Haseena', category: 'Kasut & Stokin', name: 'Kasut Sekolah Velcro', qtySize: 'Saiz 32 EU', estPrice: 70, actualPrice: 0, done: false, note: 'Pilih yang mudah sarung', updatedBy: 'Faizal' },
-              { id: 'c12', child: 'Haseena', category: 'Beg & Alat Tulis', name: 'Beg Ringan & Alat Tulis Asas', qtySize: '1 set', estPrice: 130, actualPrice: 0, done: false, note: 'Termasuk stiker nama', updatedBy: 'Hidayah' },
-              { id: 'c13', child: 'Haseena', category: 'Lain-lain', name: 'Bekas Makanan & Botol Air', qtySize: '1 set', estPrice: 65, actualPrice: 58, done: true, note: 'BPA-free', updatedBy: 'Faizal' }
+              { id: 'c1', child: 'Hannah', category: 'School Uniform', name: 'School Baju Kurung (2 sets)', qtySize: 'Size 34', estPrice: 120, actualPrice: 116, done: true, note: 'Bought at Hari-Hari', updatedBy: 'Hidayah' },
+              { id: 'c2', child: 'Hannah', category: 'Shoes & Socks', name: 'Black School Shoes & Socks (3 pairs)', qtySize: 'Size 38 EU', estPrice: 95, actualPrice: 89, done: true, note: 'Pallas brand', updatedBy: 'Faizal' },
+              { id: 'c3', child: 'Hannah', category: 'Bags & Stationery', name: 'Ergonomic School Bag', qtySize: '1 unit', estPrice: 140, actualPrice: 0, done: false, note: 'Look for lightweight & waterproof', updatedBy: 'Hidayah' },
+              { id: 'c4', child: 'Hannah', category: 'Textbooks & Workbooks', name: 'Activity & Exercise Book Set (Level 2)', qtySize: '1 set', estPrice: 110, actualPrice: 0, done: false, note: 'School bookshop', updatedBy: 'Faizal' },
+              { id: 'c5', child: 'Hannah', category: 'KAFA Supplies', name: 'KAFA Uniform & Green Hijab', qtySize: 'Size 34 / M', estPrice: 85, actualPrice: 82, done: true, note: 'Complete with badge', updatedBy: 'Hidayah' },
+              { id: 'c6', child: 'Haleena', category: 'School Uniform', name: 'Baju Kurung & School Skirt (2 sets)', qtySize: 'Size 30', estPrice: 110, actualPrice: 108, done: true, note: 'Cooling koshibo fabric', updatedBy: 'Hidayah' },
+              { id: 'c7', child: 'Haleena', category: 'Shoes & Socks', name: 'Black Shoes & Black Socks', qtySize: 'Size 35 EU', estPrice: 85, actualPrice: 0, done: false, note: 'Need to try new size', updatedBy: 'Faizal' },
+              { id: 'c8', child: 'Haleena', category: 'Bags & Stationery', name: 'Pencil Case & Color Set', qtySize: '1 set', estPrice: 60, actualPrice: 54, done: true, note: 'Name already labeled', updatedBy: 'Hidayah' },
+              { id: 'c9', child: 'Haleena', category: 'KAFA Supplies', name: 'Standard 3 KAFA Textbooks', qtySize: '1 set', estPrice: 75, actualPrice: 0, done: false, note: 'Waiting for teacher booklist', updatedBy: 'Hidayah' },
+              { id: 'c10', child: 'Haseena', category: 'School Uniform', name: 'Standard 1 School Uniform (3 sets)', qtySize: 'Size 26', estPrice: 150, actualPrice: 145, done: true, note: '3 sets standby', updatedBy: 'Hidayah' },
+              { id: 'c11', child: 'Haseena', category: 'Shoes & Socks', name: 'Velcro School Shoes', qtySize: 'Size 32 EU', estPrice: 70, actualPrice: 0, done: false, note: 'Easy slip-on style', updatedBy: 'Faizal' },
+              { id: 'c12', child: 'Haseena', category: 'Bags & Stationery', name: 'Lightweight Bag & Basic Stationery', qtySize: '1 set', estPrice: 130, actualPrice: 0, done: false, note: 'Include name stickers', updatedBy: 'Hidayah' },
+              { id: 'c13', child: 'Haseena', category: 'Others', name: 'Lunch Box & Water Bottle', qtySize: '1 set', estPrice: 65, actualPrice: 58, done: true, note: 'BPA-free', updatedBy: 'Faizal' }
             ],
             fees: [
-              { id: 'f1', child: 'Hannah', category: 'Tuisyen', name: 'Tuisyen Matematik & Sains', frequency: 'bulanan', amount: 150, note: 'Pusat Tuisyen Bijak', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-03' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-02' } } },
-              { id: 'f2', child: 'Haleena', category: 'Tuisyen', name: 'Tuisyen Bahasa Inggeris & BM', frequency: 'bulanan', amount: 120, note: 'Kelas malam Selasa/Khamis', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-04' } } },
-              { id: 'f3', child: 'Semua', category: 'Transportation', name: 'Van Sekolah (Hannah, Haleena & Haseena)', frequency: 'bulanan', amount: 300, note: 'Pemandu: Pak Cik Rahman (RM100 x 3)', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-02' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-01' } } },
-              { id: 'f4', child: 'Hannah', category: 'Yuran KAFA', name: 'Yuran Bulanan KAFA', frequency: 'bulanan', amount: 80, note: 'Bayar sebelum 5hb', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
-              { id: 'f5', child: 'Haleena', category: 'Yuran KAFA', name: 'Yuran Bulanan KAFA', frequency: 'bulanan', amount: 80, note: 'Bayar sebelum 5hb', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
-              { id: 'f6', child: 'Haseena', category: 'Yuran KAFA', name: 'Yuran Bulanan KAFA', frequency: 'bulanan', amount: 80, note: 'Bayar sebelum 5hb', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
-              { id: 'f7', child: 'Semua', category: 'Duit PIBG', name: 'Sumbangan PIBG Keluarga (1 Rumah)', frequency: 'tahunan', amount: 100, note: 'Bayar semasa mesyuarat agung', payments: { Tahunan: { paid: true, by: 'Faizal', date: '2027-01-12' } } },
-              { id: 'f8', child: 'Haseena', category: 'Yuran KAFA', name: 'Pendaftaran Tahunan KAFA Tahun 1', frequency: 'tahunan', amount: 180, note: 'Termasuk kad & fail pelajar', payments: { Tahunan: { paid: true, by: 'Hidayah', date: '2026-12-20' } } },
-              { id: 'f9', child: 'Hannah', category: 'Lain-lain', name: 'Yuran Koperasi & Insurans Takaful', frequency: 'tahunan', amount: 65, note: 'Dibayar melalui guru kelas', payments: {} },
-              { id: 'f10', child: 'Haleena', category: 'Lain-lain', name: 'Yuran Sukan & Lawatan Sekolah', frequency: 'tahunan', amount: 90, note: 'Anggaran awal tahun', payments: {} }
+              { id: 'f1', child: 'Hannah', category: 'Tuition', name: 'Math & Science Tuition', frequency: 'bulanan', amount: 150, note: 'Pusat Tuisyen Bijak', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-03' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-02' } } },
+              { id: 'f2', child: 'Haleena', category: 'Tuition', name: 'English & BM Tuition', frequency: 'bulanan', amount: 120, note: 'Tue/Thu evening class', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-04' } } },
+              { id: 'f3', child: 'All', category: 'Transportation', name: 'School Van (Hannah, Haleena & Haseena)', frequency: 'bulanan', amount: 300, note: 'Driver: Pak Cik Rahman (RM100 x 3)', payments: { Jan: { paid: true, by: 'Faizal', date: '2027-01-02' }, Feb: { paid: true, by: 'Faizal', date: '2027-02-01' } } },
+              { id: 'f4', child: 'Hannah', category: 'KAFA Fees', name: 'Monthly KAFA Fee', frequency: 'bulanan', amount: 80, note: 'Pay before 5th', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
+              { id: 'f5', child: 'Haleena', category: 'KAFA Fees', name: 'Monthly KAFA Fee', frequency: 'bulanan', amount: 80, note: 'Pay before 5th', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
+              { id: 'f6', child: 'Haseena', category: 'KAFA Fees', name: 'Monthly KAFA Fee', frequency: 'bulanan', amount: 80, note: 'Pay before 5th', payments: { Jan: { paid: true, by: 'Hidayah', date: '2027-01-05' } } },
+              { id: 'f7', child: 'All', category: 'PTA / PIBG Fund', name: 'Family PIBG Contribution (1 Household)', frequency: 'tahunan', amount: 100, note: 'Pay during AGM', payments: { Annual: { paid: true, by: 'Faizal', date: '2027-01-12' } } },
+              { id: 'f8', child: 'Haseena', category: 'KAFA Fees', name: 'Standard 1 Annual KAFA Registration', frequency: 'tahunan', amount: 180, note: 'Includes student card & folder', payments: { Annual: { paid: true, by: 'Hidayah', date: '2026-12-20' } } },
+              { id: 'f9', child: 'Hannah', category: 'Others', name: 'Co-op Fee & Takaful Insurance', frequency: 'tahunan', amount: 65, note: 'Paid via class teacher', payments: {} },
+              { id: 'f10', child: 'Haleena', category: 'Others', name: 'Sports & School Trip Fee', frequency: 'tahunan', amount: 90, note: 'Early year estimate', payments: {} }
             ],
             reminders: [
-              { id: 'r1', title: 'Orientasi Tahun 1 Haseena', details: 'Bawa salinan surat beranak, kad kesihatan dan borang pengesahan sekolah. Sesi bermula jam 8.30 pagi di dewan.', date: '2027-01-02', child: 'Haseena', priority: 'Segera', author: 'Hidayah', updatedAt: '2026-12-20 09:15', pinned: true, done: false },
-              { id: 'r2', title: 'Bayar Van Sekolah Pak Cik Rahman', details: 'Bank-in RM300 untuk tambang bulan Januari bagi ketiga-tiga anak sebelum sesi sekolah bermula.', date: '2027-01-03', child: 'Semua', priority: 'Penting', author: 'Faizal', updatedAt: '2026-12-21 14:30', pinned: true, done: false },
-              { id: 'r3', title: 'Beli Kasut Sekolah Haleena & Haseena', details: 'Pergi hujung minggu ni. Jangan lupa bawa stokin sekali untuk cuba saiz yang selesa.', date: '2026-12-27', child: 'Haleena', priority: 'Penting', author: 'Hidayah', updatedAt: '2026-12-21 18:05', pinned: false, done: false },
-              { id: 'r4', title: 'Ambil Buku Teks Hannah', details: 'Semak semua buku teks dari SPBT supaya cukup dan terus balut dengan plastik lutsinar.', date: '2027-01-04', child: 'Hannah', priority: 'Biasa', author: 'Faizal', updatedAt: '2026-12-19 11:00', pinned: false, done: true }
+              { id: 'r1', title: 'Haseena Standard 1 Orientation', details: 'Bring birth certificate copy, health booklet, and school confirmation form. Starts at 8:30 AM in the hall.', date: '2027-01-02', child: 'Haseena', priority: 'Urgent', author: 'Hidayah', updatedAt: '2026-12-20 09:15', pinned: true, done: false },
+              { id: 'r2', title: 'Pay School Van (Pak Cik Rahman)', details: 'Transfer RM300 for January van fare for all three kids before school starts.', date: '2027-01-03', child: 'All', priority: 'Important', author: 'Faizal', updatedAt: '2026-12-21 14:30', pinned: true, done: false },
+              { id: 'r3', title: 'Buy School Shoes for Haleena & Haseena', details: 'Go this weekend. Remember to bring socks to test fit.', date: '2026-12-27', child: 'Haleena', priority: 'Important', author: 'Hidayah', updatedAt: '2026-12-21 18:05', pinned: false, done: false },
+              { id: 'r4', title: 'Collect Hannah Textbooks', details: 'Check all SPBT textbooks and wrap them with clear plastic covers.', date: '2027-01-04', child: 'Hannah', priority: 'Normal', author: 'Faizal', updatedAt: '2026-12-19 11:00', pinned: false, done: true }
             ]
           },
           '2028': {
             budgetTarget: 12500,
             checklist: [
-              { id: 'c28_1', child: 'Semua', category: 'Pakaian Seragam', name: 'Semak & Tambah Baju Seragam Sesi 2028', qtySize: 'Ikut saiz semasa', estPrice: 350, actualPrice: 0, done: false, note: 'Perancangan awal', updatedBy: 'Faizal' }
+              { id: 'c28_1', child: 'All', category: 'School Uniform', name: 'Check & Replenish 2028 School Uniforms', qtySize: 'Based on current size', estPrice: 350, actualPrice: 0, done: false, note: 'Early planning', updatedBy: 'Faizal' }
             ],
             fees: [
-              { id: 'f28_1', child: 'Semua', category: 'Duit PIBG', name: 'Sumbangan PIBG 2028', frequency: 'tahunan', amount: 100, note: '', payments: {} }
+              { id: 'f28_1', child: 'All', category: 'PTA / PIBG Fund', name: '2028 PIBG Contribution', frequency: 'tahunan', amount: 100, note: '', payments: {} }
             ],
             reminders: [
-              { id: 'r28_1', title: 'Semak Jadual Tuisyen Hannah (Darjah 6)', details: 'Persediaan awal tahun akhir sekolah rendah.', date: '2027-12-10', child: 'Hannah', priority: 'Penting', author: 'Faizal', updatedAt: '2026-12-20 10:00', pinned: true, done: false }
+              { id: 'r28_1', title: 'Review Hannah Tuition Schedule (Standard 6)', details: 'Early preparation for final primary school year.', date: '2027-12-10', child: 'Hannah', priority: 'Important', author: 'Faizal', updatedAt: '2026-12-20 10:00', pinned: true, done: false }
             ]
           },
           '2029': {
@@ -391,10 +449,22 @@
         const raw = localStorage.getItem(LOCAL_STATE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.years && parsed.profiles) return parsed;
+          if (parsed && parsed.years && parsed.profiles) {
+            normalizeSharedData(parsed);
+            if (parsed.selectedChild === 'Semua') parsed.selectedChild = 'All';
+            if (parsed.checklistStatusFilter === 'Semua') parsed.checklistStatusFilter = 'All';
+            if (parsed.checklistStatusFilter === 'Siap') parsed.checklistStatusFilter = 'Done';
+            if (parsed.checklistStatusFilter === 'Belum') parsed.checklistStatusFilter = 'Pending';
+            if (parsed.checklistCategoryFilter === 'Semua') parsed.checklistCategoryFilter = 'All';
+            else if (LEGACY_CATEGORY_MAP[parsed.checklistCategoryFilter]) parsed.checklistCategoryFilter = LEGACY_CATEGORY_MAP[parsed.checklistCategoryFilter];
+            if (parsed.reminderFilter === 'Aktif') parsed.reminderFilter = 'Active';
+            if (parsed.reminderFilter === 'Selesai') parsed.reminderFilter = 'Done';
+            if (parsed.reminderFilter === 'Semua') parsed.reminderFilter = 'All';
+            return parsed;
+          }
         }
       } catch (e) {
-        console.warn('Gagal membaca localStorage:', e);
+        console.warn('Failed to read localStorage:', e);
       }
       return createInitialState();
     }
@@ -403,14 +473,14 @@
       try {
         localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.warn('Gagal menyimpan localStorage:', e);
+        console.warn('Failed to save localStorage:', e);
       }
     }
 
     let state = loadLocalState();
 
     // =========================================================================
-    // 3. FUNGSI PEMBANTU (UTILITI)
+    // 3. HELPER UTILITIES
     // =========================================================================
     function getYearData() {
       if (!state.years[state.currentYear]) {
@@ -444,8 +514,8 @@
     }
 
     function matchesChildFilter(itemChild) {
-      if (state.selectedChild === 'Semua') return true;
-      return itemChild === state.selectedChild || itemChild === 'Semua';
+      if (state.selectedChild === 'All') return true;
+      return itemChild === state.selectedChild || itemChild === 'All' || itemChild === 'Semua';
     }
 
     function showToast(message, type = 'success') {
@@ -466,7 +536,7 @@
 
     function getFeeStats(fee) {
       if (fee.frequency === 'tahunan') {
-        const paid = Boolean(fee.payments?.Tahunan?.paid);
+        const paid = Boolean(fee.payments?.Annual?.paid || fee.payments?.Tahunan?.paid);
         const amt = Number(fee.amount) || 0;
         return {
           totalExpected: amt,
@@ -526,23 +596,24 @@
         byChild[c] = cSpent + cFees;
       });
 
-      const sharedSpent = yd.checklist.filter(i => i.child === 'Semua').reduce((acc, i) => acc + (i.done ? (Number(i.actualPrice) || Number(i.estPrice) || 0) : (Number(i.actualPrice) || 0)), 0)
-        + yd.fees.filter(f => f.child === 'Semua').reduce((acc, f) => acc + getFeeStats(f).totalPaid, 0);
+      const sharedSpent = yd.checklist.filter(i => i.child === 'All' || i.child === 'Semua').reduce((acc, i) => acc + (i.done ? (Number(i.actualPrice) || Number(i.estPrice) || 0) : (Number(i.actualPrice) || 0)), 0)
+        + yd.fees.filter(f => f.child === 'All' || f.child === 'Semua').reduce((acc, f) => acc + getFeeStats(f).totalPaid, 0);
 
       const categoryTotals = {
-        'Persiapan Sekolah': checklistSpent,
-        'Tuisyen': 0,
+        'School Prep': checklistSpent,
+        'Tuition': 0,
         'Transportation': 0,
-        'Yuran KAFA': 0,
-        'Duit PIBG': 0,
-        'Lain-lain': 0
+        'KAFA Fees': 0,
+        'PTA / PIBG Fund': 0,
+        'Others': 0
       };
       filteredFees.forEach(f => {
         const paid = getFeeStats(f).totalPaid;
-        if (categoryTotals[f.category] !== undefined) {
-          categoryTotals[f.category] += paid;
+        const cat = LEGACY_CATEGORY_MAP[f.category] || f.category;
+        if (categoryTotals[cat] !== undefined) {
+          categoryTotals[cat] += paid;
         } else {
-          categoryTotals['Lain-lain'] += paid;
+          categoryTotals['Others'] += paid;
         }
       });
 
@@ -564,7 +635,7 @@
     }
 
     // =========================================================================
-    // 4. KAWALAN HEADER & NAVIGASI
+    // 4. HEADER & NAVIGATION CONTROLS
     // =========================================================================
     function renderHeaderControls() {
       const yearSelect = document.getElementById('yearSelect');
@@ -589,8 +660,8 @@
       }
 
       const childBar = document.getElementById('childFilterBar');
-      childBar.innerHTML = `<span class="text-xs text-textMuted font-medium mr-1 shrink-0">Anak:</span>` +
-        ['Semua', ...CHILDREN].map(c => {
+      childBar.innerHTML = `<span class="text-xs text-textMuted font-medium mr-1 shrink-0">Child:</span>` +
+        ['All', ...CHILDREN].map(c => {
           const st = CHILD_STYLES[c];
           const active = state.selectedChild === c;
           return `<button onclick="setChildFilter('${c}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth ${
@@ -626,14 +697,14 @@
     function changeYear(year) {
       state.currentYear = year;
       renderAll(false);
-      showToast(`Beralih ke tahun persekolahan ${year}`);
+      showToast(`Switched to school year ${year}`);
     }
 
     function setRole(role) {
       state.currentRole = role;
       renderHeaderControls();
       saveLocalState();
-      showToast(`Peranan ditukar kepada ${role}`);
+      showToast(`Active role switched to ${role}`);
     }
 
     function setChildFilter(child) {
@@ -649,19 +720,19 @@
 
     function openAddYearModal() {
       const nextYear = String(Math.max(...Object.keys(state.years).map(Number)) + 1);
-      openModal('Tambah Tahun Persekolahan', `
+      openModal('Add School Year', `
         <form onsubmit="handleAddYear(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Tahun Baharu</label>
+            <label class="block text-xs font-semibold text-textMain mb-1">New Year</label>
             <input id="newYearInput" type="number" min="2025" max="2050" value="${nextYear}" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Sasaran Bajet Tahunan (RM)</label>
+            <label class="block text-xs font-semibold text-textMain mb-1">Annual Budget Target (RM)</label>
             <input id="newYearBudget" type="number" min="0" step="100" value="12000" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText text-xs font-semibold hover:opacity-90">Simpan Tahun</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText text-xs font-semibold hover:opacity-90">Save Year</button>
           </div>
         </form>
       `);
@@ -672,18 +743,18 @@
       const y = document.getElementById('newYearInput').value.trim();
       const b = Number(document.getElementById('newYearBudget').value) || 0;
       if (state.years[y]) {
-        showToast(`Tahun ${y} sudah wujud.`, 'error');
+        showToast(`Year ${y} already exists.`, 'error');
         return;
       }
       state.years[y] = { budgetTarget: b, checklist: [], fees: [], reminders: [] };
       state.currentYear = y;
       closeModal();
       renderAll();
-      showToast(`Tahun ${y} berjaya ditambah!`);
+      showToast(`Year ${y} added!`);
     }
 
     // =========================================================================
-    // 5. TAB: DASHBOARD RINGKASAN
+    // 5. TAB: OVERVIEW DASHBOARD
     // =========================================================================
     function renderDashboard() {
       const m = calculateDashboardMetrics();
@@ -699,58 +770,58 @@
 
       const container = document.getElementById('tab-dashboard');
       container.innerHTML = `
-        <!-- Kad KPI Utama -->
+        <!-- Main KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-textMuted">Bajet Sasaran ${state.currentYear}</span>
-              <button onclick="openEditBudgetModal()" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-cream text-textMuted hover:text-textMain transition-smooth">Ubah</button>
+              <span class="text-xs font-semibold text-textMuted">${state.currentYear} Budget Target</span>
+              <button onclick="openEditBudgetModal()" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-cream text-textMuted hover:text-textMain transition-smooth">Edit</button>
             </div>
             <p class="mt-2 text-2xl font-bold text-textMain">${formatRM(m.budgetTarget)}</p>
             <div class="mt-3 w-full h-2 rounded-full bg-cream overflow-hidden">
               <div class="h-full rounded-full ${isOverBudget ? 'bg-[#C97B7B]' : isNearBudget ? 'bg-[#D9B650]' : 'bg-[#8EAEC0]'}" style="width: ${budgetUsedPct}%"></div>
             </div>
-            <p class="mt-1.5 text-[11px] text-textMuted">${budgetUsedPct}% bajet telah digunakan</p>
+            <p class="mt-1.5 text-[11px] text-textMuted">${budgetUsedPct}% of budget used</p>
           </div>
 
           <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
-            <span class="text-xs font-semibold text-textMuted">Dibelanjakan / Dibayar</span>
+            <span class="text-xs font-semibold text-textMuted">Spent / Paid</span>
             <p class="mt-2 text-2xl font-bold text-textMain">${formatRM(m.totalSpent)}</p>
             <p class="mt-3 text-[11px] text-textMuted leading-relaxed">
-              Persiapan: <span class="font-semibold text-textMain">${formatRM(m.checklistSpent)}</span><br/>
-              Yuran Dibayar: <span class="font-semibold text-textMain">${formatRM(m.feesPaid)}</span>
+              School Prep: <span class="font-semibold text-textMain">${formatRM(m.checklistSpent)}</span><br/>
+              Fees Paid: <span class="font-semibold text-textMain">${formatRM(m.feesPaid)}</span>
             </p>
           </div>
 
           <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
-            <span class="text-xs font-semibold text-textMuted">Baki Bajet</span>
+            <span class="text-xs font-semibold text-textMuted">Remaining Budget</span>
             <p class="mt-2 text-2xl font-bold ${isOverBudget ? 'text-[#B05858]' : 'text-hannahText'}">${formatRM(m.balance)}</p>
             <div class="mt-3 inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold ${
               isOverBudget ? 'bg-peach text-peachText' : isNearBudget ? 'bg-butter text-butterText' : 'bg-hannahBg text-hannahText'
             }">
-              ${isOverBudget ? 'Melebihi Bajet' : isNearBudget ? 'Hampir Capai Had' : 'Dalam Kawalan'}
+              ${isOverBudget ? 'Over Budget' : isNearBudget ? 'Near Limit' : 'On Track'}
             </div>
           </div>
 
           <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
-            <span class="text-xs font-semibold text-textMuted">Yuran Belum Dibayar</span>
+            <span class="text-xs font-semibold text-textMuted">Unpaid Fees</span>
             <p class="mt-2 text-2xl font-bold text-peachText">${formatRM(m.feesUnpaid)}</p>
             <p class="mt-3 text-[11px] text-textMuted">
-              Persiapan Siap: <span class="font-semibold text-textMain">${m.checklistPct}%</span> (${m.checklistDoneCount}/${m.checklistTotalCount} item)
+              Prep Completed: <span class="font-semibold text-textMain">${m.checklistPct}%</span> (${m.checklistDoneCount}/${m.checklistTotalCount} items)
             </p>
           </div>
         </div>
 
-        <!-- Bar Progres Mengikut Anak & Kategori -->
+        <!-- Spending by Child & Category -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-sm font-bold text-textMain">Perbelanjaan Mengikut Anak</h3>
-                <p class="text-xs text-textMuted">Persiapan &amp; yuran yang telah dibayar</p>
+                <h3 class="text-sm font-bold text-textMain">Spending by Child</h3>
+                <p class="text-xs text-textMuted">Completed prep &amp; paid fees</p>
               </div>
               <span class="px-2.5 py-1 rounded-full bg-allBg text-allText text-[11px] font-semibold">
-                Kongsi: ${formatRM(m.sharedSpent)}
+                Shared: ${formatRM(m.sharedSpent)}
               </span>
             </div>
             <div class="space-y-4">
@@ -779,8 +850,8 @@
 
           <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
             <div class="mb-4">
-              <h3 class="text-sm font-bold text-textMain">Perbelanjaan Mengikut Kategori</h3>
-              <p class="text-xs text-textMuted">Jumlah yang sudah selesai / dibayar (${state.selectedChild})</p>
+              <h3 class="text-sm font-bold text-textMain">Spending by Category</h3>
+              <p class="text-xs text-textMuted">Completed / paid amounts (${state.selectedChild})</p>
             </div>
             <div class="space-y-3">
               ${Object.entries(m.categoryTotals).map(([cat, amt], idx) => {
@@ -803,21 +874,21 @@
           </div>
         </div>
 
-        <!-- Ringkasan Reminder Akan Datang -->
+        <!-- Upcoming Reminders Summary -->
         <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-sm font-bold text-textMain">Reminder Penting Akan Datang</h3>
-              <p class="text-xs text-textMuted">Nota kongsi antara Faizal &amp; Hidayah</p>
+              <h3 class="text-sm font-bold text-textMain">Upcoming Important Reminders</h3>
+              <p class="text-xs text-textMuted">Shared notes between Faizal &amp; Hidayah</p>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="openReminderModal()" class="px-3 py-1.5 rounded-xl bg-butter text-butterText text-xs font-semibold hover:opacity-90 transition-smooth">+ Reminder</button>
-              <button onclick="switchTab('reminders')" class="px-3 py-1.5 rounded-xl bg-cream text-textMuted text-xs font-semibold hover:text-textMain transition-smooth">Lihat Semua</button>
+              <button onclick="switchTab('reminders')" class="px-3 py-1.5 rounded-xl bg-cream text-textMuted text-xs font-semibold hover:text-textMain transition-smooth">View All</button>
             </div>
           </div>
           ${upcomingReminders.length === 0 ? `
             <div class="py-8 text-center text-xs text-textMuted bg-cream/60 rounded-2xl border border-dashed border-borderSoft">
-              Tiada reminder aktif buat masa ini. Klik <strong>+ Reminder</strong> untuk menambah nota baharu.
+              No active reminders right now. Click <strong>+ Reminder</strong> to add a new note.
             </div>
           ` : `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -830,15 +901,15 @@
 
     function openEditBudgetModal() {
       const current = getYearData().budgetTarget;
-      openModal(`Tetapan Bajet Tahunan ${state.currentYear}`, `
+      openModal(`${state.currentYear} Annual Budget Setting`, `
         <form onsubmit="handleEditBudget(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Sasaran Bajet Keseluruhan (RM)</label>
+            <label class="block text-xs font-semibold text-textMain mb-1">Total Budget Target (RM)</label>
             <input id="editBudgetInput" type="number" min="0" step="50" value="${current}" required class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-hannahBg text-hannahText text-xs font-semibold hover:opacity-90">Simpan Bajet</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-hannahBg text-hannahText text-xs font-semibold hover:opacity-90">Save Budget</button>
           </div>
         </form>
       `);
@@ -849,20 +920,20 @@
       getYearData().budgetTarget = Number(document.getElementById('editBudgetInput').value) || 0;
       closeModal();
       renderAll();
-      showToast('Sasaran bajet berjaya dikemas kini.');
+      showToast('Budget target updated.');
     }
 
     // =========================================================================
-    // 6. TAB: PERSIAPAN BARANGAN PERSEKOLAHAN (CHECKLIST)
+    // 6. TAB: SCHOOL PREPARATION (CHECKLIST)
     // =========================================================================
     function renderChecklist() {
       const yd = getYearData();
       const q = state.checklistSearch.toLowerCase();
       const items = yd.checklist.filter(item => {
         if (!matchesChildFilter(item.child)) return false;
-        if (state.checklistStatusFilter === 'Siap' && !item.done) return false;
-        if (state.checklistStatusFilter === 'Belum' && item.done) return false;
-        if (state.checklistCategoryFilter !== 'Semua' && item.category !== state.checklistCategoryFilter) return false;
+        if (state.checklistStatusFilter === 'Done' && !item.done) return false;
+        if (state.checklistStatusFilter === 'Pending' && item.done) return false;
+        if (state.checklistCategoryFilter !== 'All' && item.category !== state.checklistCategoryFilter) return false;
         if (q && !(item.name.toLowerCase().includes(q) || (item.note || '').toLowerCase().includes(q) || (item.qtySize || '').toLowerCase().includes(q))) return false;
         return true;
       });
@@ -870,42 +941,42 @@
       document.getElementById('tab-checklist').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-textMain">Persiapan Barangan Persekolahan ${state.currentYear}</h2>
-            <p class="text-xs text-textMuted">Senarai semak pakaian, kasut, alat tulis, buku &amp; keperluan KAFA.</p>
+            <h2 class="text-lg font-bold text-textMain">${state.currentYear} School Preparation</h2>
+            <p class="text-xs text-textMuted">Checklist for uniforms, shoes, stationery, books &amp; KAFA supplies.</p>
           </div>
           <button onclick="openChecklistModal()" class="px-4 py-2.5 rounded-2xl bg-tealSoft text-tealText text-xs font-bold hover:opacity-90 transition-smooth shadow-card shrink-0">
-            + Tambah Item
+            + Add Item
           </button>
         </div>
 
         <div class="bg-surface border border-borderSoft rounded-2xl p-3 shadow-card grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <input type="text" placeholder="Cari item, saiz atau nota..." value="${escapeHtml(state.checklistSearch)}"
+          <input type="text" placeholder="Search item, size, or note..." value="${escapeHtml(state.checklistSearch)}"
             oninput="state.checklistSearch=this.value; renderChecklist();"
             class="px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/60 text-xs focus:outline-none focus:ring-2 focus:ring-allBg" />
           <select onchange="state.checklistCategoryFilter=this.value; renderChecklist();" class="px-3 py-2 rounded-xl border border-borderSoft bg-cream/60 text-xs focus:outline-none">
-            <option value="Semua">Semua Kategori</option>
+            <option value="All">All Categories</option>
             ${CHECKLIST_CATEGORIES.map(c => `<option value="${c}" ${state.checklistCategoryFilter === c ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
           <select onchange="state.checklistStatusFilter=this.value; renderChecklist();" class="px-3 py-2 rounded-xl border border-borderSoft bg-cream/60 text-xs focus:outline-none">
-            <option value="Semua" ${state.checklistStatusFilter === 'Semua' ? 'selected' : ''}>Semua Status</option>
-            <option value="Belum" ${state.checklistStatusFilter === 'Belum' ? 'selected' : ''}>Belum Siap</option>
-            <option value="Siap" ${state.checklistStatusFilter === 'Siap' ? 'selected' : ''}>Siap</option>
+            <option value="All" ${state.checklistStatusFilter === 'All' ? 'selected' : ''}>All Statuses</option>
+            <option value="Pending" ${state.checklistStatusFilter === 'Pending' ? 'selected' : ''}>Pending</option>
+            <option value="Done" ${state.checklistStatusFilter === 'Done' ? 'selected' : ''}>Done</option>
           </select>
         </div>
 
         <div class="space-y-2.5">
           ${items.length === 0 ? `
             <div class="bg-surface border border-dashed border-borderSoft rounded-3xl p-10 text-center text-xs text-textMuted">
-              Tiada item ditemui bagi penapis ini.
+              No items found for this filter.
             </div>
           ` : items.map(item => {
-            const st = CHILD_STYLES[item.child] || CHILD_STYLES['Semua'];
+            const st = CHILD_STYLES[item.child] || CHILD_STYLES['All'];
             return `
               <div class="bg-surface border border-borderSoft rounded-2xl p-4 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-smooth ${item.done ? 'opacity-80' : ''}">
                 <div class="flex items-start gap-3">
                   <button onclick="toggleChecklistDone('${item.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-smooth ${
                     item.done ? 'bg-hannahBg border-hannahText/50 text-hannahText' : 'border-borderSoft bg-cream hover:border-textMuted'
-                  }" title="Tanda selesai">
+                  }" title="Mark as done">
                     ${item.done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                   </button>
                   <div>
@@ -915,22 +986,22 @@
                       <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-cream text-textMuted border border-borderSoft">${escapeHtml(item.category)}</span>
                     </div>
                     <p class="mt-1 text-xs text-textMuted">
-                      ${item.qtySize ? `<span>Saiz/Kuantiti: <strong class="text-textMain">${escapeHtml(item.qtySize)}</strong></span> • ` : ''}
+                      ${item.qtySize ? `<span>Size/Qty: <strong class="text-textMain">${escapeHtml(item.qtySize)}</strong></span> • ` : ''}
                       ${item.note ? `<span>${escapeHtml(item.note)}</span> • ` : ''}
-                      <span>Kemaskini: ${escapeHtml(item.updatedBy || '-')}</span>
+                      <span>Updated by: ${escapeHtml(item.updatedBy || '-')}</span>
                     </p>
                   </div>
                 </div>
                 <div class="flex items-center justify-between sm:justify-end gap-4 pl-9 sm:pl-0">
                   <div class="text-left sm:text-right">
-                    <div class="text-[11px] text-textMuted">Anggaran: ${formatRM(item.estPrice)}</div>
-                    <div class="text-xs font-bold text-textMain">Sebenar: ${item.actualPrice > 0 ? formatRM(item.actualPrice) : '-'}</div>
+                    <div class="text-[11px] text-textMuted">Est: ${formatRM(item.estPrice)}</div>
+                    <div class="text-xs font-bold text-textMain">Actual: ${item.actualPrice > 0 ? formatRM(item.actualPrice) : '-'}</div>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <button onclick="openChecklistModal('${item.id}')" class="p-2 rounded-xl bg-cream text-textMuted hover:text-textMain transition-smooth" title="Edit">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                     </button>
-                    <button onclick="deleteChecklistItem('${item.id}')" class="p-2 rounded-xl bg-peach/50 text-peachText hover:bg-peach transition-smooth" title="Padam">
+                    <button onclick="deleteChecklistItem('${item.id}')" class="p-2 rounded-xl bg-peach/50 text-peachText hover:bg-peach transition-smooth" title="Delete">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     </button>
                   </div>
@@ -949,32 +1020,32 @@
       item.updatedBy = state.currentRole;
       if (item.done && !item.actualPrice) item.actualPrice = item.estPrice;
       renderAll();
-      showToast(item.done ? `"${item.name}" ditanda siap!` : `"${item.name}" ditanda belum siap.`);
+      showToast(item.done ? `"${item.name}" marked as done!` : `"${item.name}" marked as pending.`);
     }
 
     function deleteChecklistItem(id) {
       getYearData().checklist = getYearData().checklist.filter(i => i.id !== id);
       renderAll();
-      showToast('Item berjaya dipadam.');
+      showToast('Item deleted.');
     }
 
     function openChecklistModal(editId = null) {
       const item = editId ? getYearData().checklist.find(i => i.id === editId) : null;
-      openModal(item ? 'Edit Item Persiapan' : 'Tambah Item Persiapan', `
+      openModal(item ? 'Edit Prep Item' : 'Add Prep Item', `
         <form onsubmit="handleSaveChecklist(event, '${editId || ''}')" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Nama Item</label>
-            <input id="clName" type="text" required value="${escapeHtml(item?.name || '')}" placeholder="Cth: Baju Kurung Sekolah (2 pasang)" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+            <label class="block text-xs font-semibold text-textMain mb-1">Item Name</label>
+            <input id="clName" type="text" required value="${escapeHtml(item?.name || '')}" placeholder="e.g. School Baju Kurung (2 sets)" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Anak</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Child</label>
               <select id="clChild" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
-                ${['Semua', ...CHILDREN].map(c => `<option value="${c}" ${(item?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
+                ${['All', ...CHILDREN].map(c => `<option value="${c}" ${(item?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Kategori</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Category</label>
               <select id="clCategory" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
                 ${CHECKLIST_CATEGORIES.map(c => `<option value="${c}" ${item?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
@@ -982,29 +1053,29 @@
           </div>
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Saiz / Kuantiti</label>
-              <input id="clQty" type="text" value="${escapeHtml(item?.qtySize || '')}" placeholder="Saiz 30" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+              <label class="block text-xs font-semibold text-textMain mb-1">Size / Qty</label>
+              <input id="clQty" type="text" value="${escapeHtml(item?.qtySize || '')}" placeholder="Size 30" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Anggaran (RM)</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Estimated (RM)</label>
               <input id="clEst" type="number" step="0.01" min="0" value="${item?.estPrice ?? 0}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Sebenar (RM)</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Actual (RM)</label>
               <input id="clAct" type="number" step="0.01" min="0" value="${item?.actualPrice ?? 0}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Nota Ringkas</label>
-            <input id="clNote" type="text" value="${escapeHtml(item?.note || '')}" placeholder="Cth: Beli di kedai koperasi" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            <label class="block text-xs font-semibold text-textMain mb-1">Short Note</label>
+            <input id="clNote" type="text" value="${escapeHtml(item?.note || '')}" placeholder="e.g. Buy at school co-op" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
           </div>
           <div class="flex items-center gap-2 pt-1">
             <input id="clDone" type="checkbox" ${item?.done ? 'checked' : ''} class="w-4 h-4 rounded accent-[#3E634D]" />
-            <label for="clDone" class="text-xs font-medium text-textMain">Sudah dibeli / siap</label>
+            <label for="clDone" class="text-xs font-medium text-textMain">Already bought / done</label>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText text-xs font-semibold hover:opacity-90">Simpan</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText text-xs font-semibold hover:opacity-90">Save</button>
           </div>
         </form>
       `);
@@ -1027,17 +1098,17 @@
       if (editId) {
         const idx = yd.checklist.findIndex(i => i.id === editId);
         if (idx > -1) yd.checklist[idx] = { ...yd.checklist[idx], ...data };
-        showToast('Item berjaya dikemas kini.');
+        showToast('Item updated.');
       } else {
         yd.checklist.unshift({ id: generateId('c'), ...data });
-        showToast('Item baharu berjaya ditambah.');
+        showToast('New item added.');
       }
       closeModal();
       renderAll();
     }
 
     // =========================================================================
-    // 7. TAB: YURAN & KOMITMEN (BULANAN JAN-DIS & TAHUNAN)
+    // 7. TAB: FEES & BILLS (MONTHLY JAN-DEC & ANNUAL)
     // =========================================================================
     function renderFees() {
       const fees = getYearData().fees.filter(f => matchesChildFilter(f.child));
@@ -1047,25 +1118,25 @@
       document.getElementById('tab-fees').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-textMain">Yuran &amp; Komitmen ${state.currentYear}</h2>
-            <p class="text-xs text-textMuted">Klik pada bulan (Jan–Dis) atau status tahunan untuk menanda bayaran selesai oleh ${state.currentRole}.</p>
+            <h2 class="text-lg font-bold text-textMain">${state.currentYear} Fees &amp; Bills</h2>
+            <p class="text-xs text-textMuted">Click a month (Jan–Dec) or annual status to mark as paid by ${state.currentRole}.</p>
           </div>
           <button onclick="openFeeModal()" class="px-4 py-2.5 rounded-2xl bg-haleenaBg text-haleenaText text-xs font-bold hover:opacity-90 transition-smooth shadow-card shrink-0">
-            + Tambah Yuran
+            + Add Fee
           </button>
         </div>
 
         <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-textMain">Komitmen Bulanan (Tuisyen, Van/Bas, KAFA)</h3>
-            <span class="text-xs text-textMuted">${monthlyFees.length} item</span>
+            <h3 class="text-sm font-bold text-textMain">Monthly Commitments (Tuition, Van/Bus, KAFA)</h3>
+            <span class="text-xs text-textMuted">${monthlyFees.length} items</span>
           </div>
           ${monthlyFees.length === 0 ? `
-            <p class="text-xs text-textMuted py-6 text-center bg-cream/60 rounded-2xl border border-dashed border-borderSoft">Tiada yuran bulanan bagi penapis ini.</p>
+            <p class="text-xs text-textMuted py-6 text-center bg-cream/60 rounded-2xl border border-dashed border-borderSoft">No monthly fees for this filter.</p>
           ` : `
             <div class="space-y-4">
               ${monthlyFees.map(f => {
-                const st = CHILD_STYLES[f.child] || CHILD_STYLES['Semua'];
+                const st = CHILD_STYLES[f.child] || CHILD_STYLES['All'];
                 const fst = getFeeStats(f);
                 return `
                   <div class="p-4 rounded-2xl border border-borderSoft bg-cream/40 space-y-3">
@@ -1077,13 +1148,13 @@
                           <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-surface border border-borderSoft text-textMuted">${escapeHtml(f.category)}</span>
                         </div>
                         <p class="text-xs text-textMuted mt-0.5">
-                          Kadar: <strong class="text-textMain">${formatRM(f.amount)}/bln</strong> • Terbayar: <strong class="text-hannahText">${fst.paidCount}/12 bln (${formatRM(fst.totalPaid)})</strong>
+                          Rate: <strong class="text-textMain">${formatRM(f.amount)}/mo</strong> • Paid: <strong class="text-hannahText">${fst.paidCount}/12 mos (${formatRM(fst.totalPaid)})</strong>
                           ${f.note ? ` • ${escapeHtml(f.note)}` : ''}
                         </p>
                       </div>
                       <div class="flex items-center gap-1.5">
                         <button onclick="openFeeModal('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-surface border border-borderSoft text-xs font-medium text-textMuted hover:text-textMain">Edit</button>
-                        <button onclick="deleteFee('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-peach/50 text-xs font-medium text-peachText hover:bg-peach">Padam</button>
+                        <button onclick="deleteFee('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-peach/50 text-xs font-medium text-peachText hover:bg-peach">Delete</button>
                       </div>
                     </div>
                     <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-1.5">
@@ -1091,12 +1162,12 @@
                         const p = f.payments?.[m];
                         const isPaid = Boolean(p?.paid);
                         return `
-                          <button onclick="toggleFeePayment('${f.id}', '${m}')" title="${isPaid ? `Dibayar oleh ${p.by} (${p.date})` : 'Klik untuk tanda selesai'}"
+                          <button onclick="toggleFeePayment('${f.id}', '${m}')" title="${isPaid ? `Paid by ${p.by} (${p.date})` : 'Click to mark as paid'}"
                             class="p-2 rounded-xl border text-center transition-smooth ${
                               isPaid ? 'bg-hannahBg border-[#BBD4C3] text-hannahText' : 'bg-surface border-borderSoft text-textMuted hover:border-textMuted'
                             }">
                             <div class="text-[11px] font-bold">${m}</div>
-                            <div class="text-[9px] mt-0.5 truncate">${isPaid ? escapeHtml(p.by) : 'Belum'}</div>
+                            <div class="text-[9px] mt-0.5 truncate">${isPaid ? escapeHtml(p.by) : 'Unpaid'}</div>
                           </button>
                         `;
                       }).join('')}
@@ -1110,16 +1181,16 @@
 
         <div class="bg-surface border border-borderSoft rounded-3xl p-5 shadow-card space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-textMain">Yuran Tahunan (PIBG, Pendaftaran KAFA, Lain-lain)</h3>
-            <span class="text-xs text-textMuted">${annualFees.length} item</span>
+            <h3 class="text-sm font-bold text-textMain">Annual Fees (PTA/PIBG, KAFA Registration, Others)</h3>
+            <span class="text-xs text-textMuted">${annualFees.length} items</span>
           </div>
           ${annualFees.length === 0 ? `
-            <p class="text-xs text-textMuted py-6 text-center bg-cream/60 rounded-2xl border border-dashed border-borderSoft">Tiada yuran tahunan bagi penapis ini.</p>
+            <p class="text-xs text-textMuted py-6 text-center bg-cream/60 rounded-2xl border border-dashed border-borderSoft">No annual fees for this filter.</p>
           ` : `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${annualFees.map(f => {
-                const st = CHILD_STYLES[f.child] || CHILD_STYLES['Semua'];
-                const p = f.payments?.Tahunan;
+                const st = CHILD_STYLES[f.child] || CHILD_STYLES['All'];
+                const p = f.payments?.Annual || f.payments?.Tahunan;
                 const isPaid = Boolean(p?.paid);
                 return `
                   <div class="p-4 rounded-2xl border border-borderSoft bg-cream/40 flex flex-col justify-between gap-3">
@@ -1130,17 +1201,17 @@
                       </div>
                       <p class="text-xs text-textMuted mt-1">${escapeHtml(f.category)} • <strong class="text-textMain">${formatRM(f.amount)}</strong></p>
                       ${f.note ? `<p class="text-[11px] text-textMuted mt-0.5">${escapeHtml(f.note)}</p>` : ''}
-                      ${isPaid ? `<p class="text-[11px] text-hannahText font-medium mt-1">Selesai oleh ${escapeHtml(p.by)} pada ${p.date}</p>` : ''}
+                      ${isPaid ? `<p class="text-[11px] text-hannahText font-medium mt-1">Paid by ${escapeHtml(p.by)} on ${p.date}</p>` : ''}
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderSoft/70">
-                      <button onclick="toggleFeePayment('${f.id}', 'Tahunan')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-smooth ${
+                      <button onclick="toggleFeePayment('${f.id}', 'Annual')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-smooth ${
                         isPaid ? 'bg-hannahBg text-hannahText' : 'bg-butter text-butterText'
                       }">
-                        ${isPaid ? '✓ Selesai Dibayar' : 'Tanda Selesai'}
+                        ${isPaid ? '✓ Paid' : 'Mark as Paid'}
                       </button>
                       <div class="flex items-center gap-1">
                         <button onclick="openFeeModal('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-surface border border-borderSoft text-[11px] font-medium text-textMuted hover:text-textMain">Edit</button>
-                        <button onclick="deleteFee('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-peach/50 text-[11px] font-medium text-peachText hover:bg-peach">Padam</button>
+                        <button onclick="deleteFee('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-peach/50 text-[11px] font-medium text-peachText hover:bg-peach">Delete</button>
                       </div>
                     </div>
                   </div>
@@ -1156,13 +1227,14 @@
       const fee = getYearData().fees.find(f => f.id === feeId);
       if (!fee) return;
       if (!fee.payments) fee.payments = {};
-      if (fee.payments[key]?.paid) {
+      if (fee.payments[key]?.paid || (key === 'Annual' && fee.payments.Tahunan?.paid)) {
         delete fee.payments[key];
-        showToast(`Status bayaran ${key} (${fee.name}) dibatalkan.`);
+        if (key === 'Annual') delete fee.payments.Tahunan;
+        showToast(`${key} payment (${fee.name}) unmarked.`);
       } else {
         const today = new Date().toISOString().slice(0, 10);
         fee.payments[key] = { paid: true, by: state.currentRole, date: today };
-        showToast(`Bayaran ${key} (${fee.name}) ditanda selesai oleh ${state.currentRole}.`);
+        showToast(`${key} payment (${fee.name}) marked paid by ${state.currentRole}.`);
       }
       renderAll();
     }
@@ -1170,26 +1242,26 @@
     function deleteFee(id) {
       getYearData().fees = getYearData().fees.filter(f => f.id !== id);
       renderAll();
-      showToast('Rekod yuran berjaya dipadam.');
+      showToast('Fee record deleted.');
     }
 
     function openFeeModal(editId = null) {
       const fee = editId ? getYearData().fees.find(f => f.id === editId) : null;
-      openModal(fee ? 'Edit Yuran / Komitmen' : 'Tambah Yuran / Komitmen', `
+      openModal(fee ? 'Edit Fee / Bill' : 'Add Fee / Bill', `
         <form onsubmit="handleSaveFee(event, '${editId || ''}')" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Nama Yuran</label>
-            <input id="feeName" type="text" required value="${escapeHtml(fee?.name || '')}" placeholder="Cth: Tuisyen Matematik" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
+            <label class="block text-xs font-semibold text-textMain mb-1">Fee Name</label>
+            <input id="feeName" type="text" required value="${escapeHtml(fee?.name || '')}" placeholder="e.g. Math Tuition" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-allBg" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Anak</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Child</label>
               <select id="feeChild" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
-                ${['Semua', ...CHILDREN].map(c => `<option value="${c}" ${(fee?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
+                ${['All', ...CHILDREN].map(c => `<option value="${c}" ${(fee?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Kategori</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Category</label>
               <select id="feeCategory" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
                 ${FEE_CATEGORIES.map(c => `<option value="${c}" ${fee?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
@@ -1197,24 +1269,24 @@
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Kekerapan</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Frequency</label>
               <select id="feeFreq" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
-                <option value="bulanan" ${fee?.frequency === 'bulanan' ? 'selected' : ''}>Bulanan (Jan–Dis)</option>
-                <option value="tahunan" ${fee?.frequency === 'tahunan' ? 'selected' : ''}>Tahunan (Sekali setahun)</option>
+                <option value="bulanan" ${fee?.frequency === 'bulanan' ? 'selected' : ''}>Monthly (Jan–Dec)</option>
+                <option value="tahunan" ${fee?.frequency === 'tahunan' ? 'selected' : ''}>Annual (Once a year)</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Amaun (RM)</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Amount (RM)</label>
               <input id="feeAmount" type="number" step="0.01" min="0" required value="${fee?.amount ?? 0}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Nota</label>
-            <input id="feeNote" type="text" value="${escapeHtml(fee?.note || '')}" placeholder="Cth: Bayar sebelum 5hb setiap bulan" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
+            <label class="block text-xs font-semibold text-textMain mb-1">Note</label>
+            <input id="feeNote" type="text" value="${escapeHtml(fee?.note || '')}" placeholder="e.g. Pay before the 5th of each month" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-haleenaBg text-haleenaText text-xs font-semibold hover:opacity-90">Simpan</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-haleenaBg text-haleenaText text-xs font-semibold hover:opacity-90">Save</button>
           </div>
         </form>
       `);
@@ -1234,50 +1306,50 @@
       if (editId) {
         const idx = yd.fees.findIndex(f => f.id === editId);
         if (idx > -1) yd.fees[idx] = { ...yd.fees[idx], ...data };
-        showToast('Rekod yuran dikemas kini.');
+        showToast('Fee record updated.');
       } else {
         yd.fees.push({ id: generateId('f'), ...data, payments: {} });
-        showToast('Yuran baharu ditambah.');
+        showToast('New fee added.');
       }
       closeModal();
       renderAll();
     }
 
     // =========================================================================
-    // 8. TAB & DRAWER: PANEL REMINDER & NOTA KONGSI (TIADA EKSPORT .ICS)
+    // 8. TAB & DRAWER: SHARED REMINDERS & NOTES
     // =========================================================================
     function renderReminderCardHTML(r) {
-      const cStyle = CHILD_STYLES[r.child] || CHILD_STYLES['Semua'];
-      const pStyle = PRIORITY_STYLES[r.priority] || PRIORITY_STYLES['Biasa'];
+      const cStyle = CHILD_STYLES[r.child] || CHILD_STYLES['All'];
+      const pStyle = PRIORITY_STYLES[r.priority] || PRIORITY_STYLES['Normal'];
       return `
         <div class="bg-surface border border-borderSoft rounded-2xl p-4 shadow-card space-y-2.5 ${r.done ? 'opacity-70' : ''}">
           <div class="flex items-start justify-between gap-2">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                ${r.pinned ? `<span class="text-[11px] font-bold text-butterText bg-butter px-2 py-0.5 rounded-full">Pin</span>` : ''}
+                ${r.pinned ? `<span class="text-[11px] font-bold text-butterText bg-butter px-2 py-0.5 rounded-full">Pinned</span>` : ''}
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${pStyle.bg} ${pStyle.text}">${r.priority}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${cStyle.bg} ${cStyle.text}">${r.child}</span>
               </div>
               <h4 class="text-sm font-bold text-textMain ${r.done ? 'line-through text-textMuted' : ''}">${escapeHtml(r.title)}</h4>
             </div>
-            <button onclick="toggleReminderPin('${r.id}')" class="p-1.5 rounded-xl ${r.pinned ? 'bg-butter text-butterText' : 'bg-cream text-textMuted hover:text-textMain'}" title="Pin ke atas">
+            <button onclick="toggleReminderPin('${r.id}')" class="p-1.5 rounded-xl ${r.pinned ? 'bg-butter text-butterText' : 'bg-cream text-textMuted hover:text-textMain'}" title="Pin to top">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
             </button>
           </div>
           ${r.details ? `<p class="text-xs text-textMuted leading-relaxed">${escapeHtml(r.details)}</p>` : ''}
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderSoft/70 text-[11px] text-textMuted">
             <div class="space-y-0.5">
-              ${r.date ? `<div><strong class="text-textMain">Tarikh:</strong> ${r.date}</div>` : ''}
-              <div>Oleh: <strong>${escapeHtml(r.author)}</strong>${r.updatedAt ? ` • ${escapeHtml(r.updatedAt)}` : ''}</div>
+              ${r.date ? `<div><strong class="text-textMain">Date:</strong> ${r.date}</div>` : ''}
+              <div>By: <strong>${escapeHtml(r.author)}</strong>${r.updatedAt ? ` • ${escapeHtml(r.updatedAt)}` : ''}</div>
             </div>
             <div class="flex items-center gap-1.5">
               <button onclick="openReminderModal('${r.id}')" class="px-2 py-1 rounded-lg bg-cream text-textMuted hover:text-textMain font-semibold">Edit</button>
               <button onclick="toggleReminderDone('${r.id}')" class="px-2.5 py-1 rounded-lg font-semibold transition-smooth ${
                 r.done ? 'bg-cream text-textMuted' : 'bg-hannahBg text-hannahText'
               }">
-                ${r.done ? 'Aktifkan' : 'Selesai'}
+                ${r.done ? 'Reopen' : 'Done'}
               </button>
-              <button onclick="deleteReminder('${r.id}')" class="px-2 py-1 rounded-lg bg-peach/50 text-peachText hover:bg-peach font-semibold">Padam</button>
+              <button onclick="deleteReminder('${r.id}')" class="px-2 py-1 rounded-lg bg-peach/50 text-peachText hover:bg-peach font-semibold">Delete</button>
             </div>
           </div>
         </div>
@@ -1288,8 +1360,8 @@
       const list = getYearData().reminders
         .filter(r => {
           if (!matchesChildFilter(r.child)) return false;
-          if (state.reminderFilter === 'Aktif' && r.done) return false;
-          if (state.reminderFilter === 'Selesai' && !r.done) return false;
+          if (state.reminderFilter === 'Active' && r.done) return false;
+          if (state.reminderFilter === 'Done' && !r.done) return false;
           return true;
         })
         .sort((a, b) => (b.pinned - a.pinned) || (a.date || '9999').localeCompare(b.date || '9999'));
@@ -1297,16 +1369,16 @@
       document.getElementById('tab-reminders').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-textMain">Panel Reminder &amp; Nota Kongsi</h2>
-            <p class="text-xs text-textMuted">Catat perkara penting untuk rujukan bersama Faizal &amp; Hidayah.</p>
+            <h2 class="text-lg font-bold text-textMain">Shared Reminders &amp; Notes</h2>
+            <p class="text-xs text-textMuted">Jot down important dates and tasks for Faizal &amp; Hidayah.</p>
           </div>
           <button onclick="openReminderModal()" class="px-4 py-2.5 rounded-2xl bg-butter text-butterText text-xs font-bold hover:opacity-90 transition-smooth shadow-card shrink-0">
-            + Tambah Reminder
+            + Add Reminder
           </button>
         </div>
 
         <div class="flex items-center gap-2">
-          ${['Aktif', 'Selesai', 'Semua'].map(f => `
+          ${['Active', 'Done', 'All'].map(f => `
             <button onclick="state.reminderFilter='${f}'; renderReminders();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-smooth ${
               state.reminderFilter === f ? 'bg-textMain text-white' : 'bg-surface border border-borderSoft text-textMuted hover:text-textMain'
             }">${f}</button>
@@ -1315,7 +1387,7 @@
 
         ${list.length === 0 ? `
           <div class="bg-surface border border-dashed border-borderSoft rounded-3xl p-10 text-center text-xs text-textMuted">
-            Tiada reminder dalam kategori ini.
+            No reminders in this category.
           </div>
         ` : `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1329,7 +1401,7 @@
         .filter(r => !r.done)
         .sort((a, b) => (b.pinned - a.pinned) || (a.date || '9999').localeCompare(b.date || '9999'));
       drawerList.innerHTML = allActive.length === 0
-        ? `<p class="text-xs text-textMuted text-center py-8">Tiada reminder aktif.</p>`
+        ? `<p class="text-xs text-textMuted text-center py-8">No active reminders.</p>`
         : allActive.map(r => renderReminderCardHTML(r)).join('');
     }
 
@@ -1350,43 +1422,43 @@
     function openReminderModal(editId = null) {
       const r = editId ? getYearData().reminders.find(x => x.id === editId) : null;
       const defaultDate = r?.date || new Date().toISOString().slice(0, 10);
-      openModal(r ? 'Edit Reminder Kongsi' : 'Tambah Reminder Kongsi', `
+      openModal(r ? 'Edit Shared Reminder' : 'Add Shared Reminder', `
         <form onsubmit="handleSaveReminder(event, '${editId || ''}')" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Tajuk Reminder</label>
-            <input id="remTitle" type="text" required value="${escapeHtml(r?.title || '')}" placeholder="Cth: Mesyuarat Agung PIBG" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-butter" />
+            <label class="block text-xs font-semibold text-textMain mb-1">Reminder Title</label>
+            <input id="remTitle" type="text" required value="${escapeHtml(r?.title || '')}" placeholder="e.g. PTA Annual General Meeting" class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-butter" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-textMain mb-1">Butiran / Nota</label>
-            <textarea id="remDetails" rows="3" placeholder="Catat lokasi, masa atau dokumen yang perlu dibawa..." class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-butter">${escapeHtml(r?.details || '')}</textarea>
+            <label class="block text-xs font-semibold text-textMain mb-1">Details / Notes</label>
+            <textarea id="remDetails" rows="3" placeholder="Add location, time, or documents to bring..." class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-butter">${escapeHtml(r?.details || '')}</textarea>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Tarikh Peringatan</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Reminder Date</label>
               <input id="remDate" type="date" value="${defaultDate}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Anak Berkaitan</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Child</label>
               <select id="remChild" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
-                ${['Semua', ...CHILDREN].map(c => `<option value="${c}" ${(r?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
+                ${['All', ...CHILDREN].map(c => `<option value="${c}" ${(r?.child || state.selectedChild) === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-textMain mb-1">Keutamaan</label>
+              <label class="block text-xs font-semibold text-textMain mb-1">Priority</label>
               <select id="remPriority" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">
-                <option value="Biasa" ${r?.priority === 'Biasa' ? 'selected' : ''}>Biasa</option>
-                <option value="Penting" ${(r?.priority || 'Penting') === 'Penting' ? 'selected' : ''}>Penting</option>
-                <option value="Segera" ${r?.priority === 'Segera' ? 'selected' : ''}>Segera</option>
+                <option value="Normal" ${r?.priority === 'Normal' ? 'selected' : ''}>Normal</option>
+                <option value="Important" ${(r?.priority || 'Important') === 'Important' ? 'selected' : ''}>Important</option>
+                <option value="Urgent" ${r?.priority === 'Urgent' ? 'selected' : ''}>Urgent</option>
               </select>
             </div>
           </div>
           <div class="flex items-center gap-2 pt-1">
             <input id="remPinned" type="checkbox" ${r?.pinned ? 'checked' : ''} class="w-4 h-4 rounded accent-[#705D24]" />
-            <label for="remPinned" class="text-xs font-medium text-textMain">Pin ke bahagian atas</label>
+            <label for="remPinned" class="text-xs font-medium text-textMain">Pin to top</label>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-butter text-butterText text-xs font-semibold hover:opacity-90">Simpan Reminder</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft text-xs font-semibold text-textMuted hover:bg-cream">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-butter text-butterText text-xs font-semibold hover:opacity-90">Save Reminder</button>
           </div>
         </form>
       `);
@@ -1408,10 +1480,10 @@
       if (editId) {
         const idx = yd.reminders.findIndex(x => x.id === editId);
         if (idx > -1) yd.reminders[idx] = { ...yd.reminders[idx], ...data };
-        showToast('Reminder berjaya dikemas kini.');
+        showToast('Reminder updated.');
       } else {
         yd.reminders.unshift({ id: generateId('r'), ...data, done: false });
-        showToast('Reminder kongsi berjaya ditambah.');
+        showToast('Shared reminder added.');
       }
       closeModal();
       renderAll();
@@ -1430,24 +1502,24 @@
       r.done = !r.done;
       r.updatedAt = nowTimestamp();
       renderAll();
-      showToast(r.done ? 'Reminder ditanda selesai.' : 'Reminder diaktifkan semula.');
+      showToast(r.done ? 'Reminder marked as done.' : 'Reminder reopened.');
     }
 
     function deleteReminder(id) {
       getYearData().reminders = getYearData().reminders.filter(x => x.id !== id);
       renderAll();
-      showToast('Reminder dipadam.');
+      showToast('Reminder deleted.');
     }
 
     // =========================================================================
-    // 9. TAB: PROFIL & REKOD SAIZ ANAK
+    // 9. TAB: PROFILES & SIZES
     // =========================================================================
     function renderProfiles() {
-      const list = state.selectedChild === 'Semua' ? CHILDREN : [state.selectedChild];
+      const list = state.selectedChild === 'All' ? CHILDREN : [state.selectedChild];
       document.getElementById('tab-profiles').innerHTML = `
         <div>
-          <h2 class="text-lg font-bold text-textMain">Profil &amp; Rekod Saiz Anak</h2>
-          <p class="text-xs text-textMuted">Rujukan pantas saiz baju, seluar/kain, kasut, tudung KAFA dan nota penting semasa membeli-belah.</p>
+          <h2 class="text-lg font-bold text-textMain">Child Profiles &amp; Sizes</h2>
+          <p class="text-xs text-textMuted">Quick reference for uniform, shoe, and KAFA hijab sizes while shopping.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -1462,32 +1534,32 @@
                     <p class="text-xs font-medium opacity-90">${escapeHtml(p.darjah)}</p>
                   </div>
                   <button onclick="openProfileModal('${child}')" class="px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white text-xs font-semibold transition-smooth">
-                    Kemaskini
+                    Update
                   </button>
                 </div>
                 <div class="p-5 space-y-3 text-xs flex-1">
                   <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
-                    <span class="text-textMuted">Sekolah</span>
+                    <span class="text-textMuted">School</span>
                     <span class="font-semibold text-textMain text-right">${escapeHtml(p.sekolah)}</span>
                   </div>
                   <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
-                    <span class="text-textMuted">Baju Sekolah</span>
+                    <span class="text-textMuted">School Uniform</span>
                     <span class="font-semibold text-textMain text-right">${escapeHtml(p.bajuSekolah)}</span>
                   </div>
                   <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
-                    <span class="text-textMuted">Seluar / Kain</span>
+                    <span class="text-textMuted">Pants / Skirt</span>
                     <span class="font-semibold text-textMain text-right">${escapeHtml(p.seluarKain)}</span>
                   </div>
                   <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
-                    <span class="text-textMuted">Kasut Sekolah</span>
+                    <span class="text-textMuted">School Shoes</span>
                     <span class="font-semibold text-textMain text-right">${escapeHtml(p.kasut)}</span>
                   </div>
                   <div class="flex justify-between gap-2 pb-2 border-b border-borderSoft">
-                    <span class="text-textMuted">Tudung / KAFA</span>
+                    <span class="text-textMuted">Hijab / KAFA</span>
                     <span class="font-semibold text-textMain text-right">${escapeHtml(p.tudungKafa)}</span>
                   </div>
                   <div class="pt-1">
-                    <span class="text-textMuted block mb-1">Nota / Alahan</span>
+                    <span class="text-textMuted block mb-1">Notes / Allergies</span>
                     <p class="text-textMain bg-cream rounded-xl p-3 border border-borderSoft leading-relaxed">${escapeHtml(p.alahanNota || '-')}</p>
                   </div>
                 </div>
@@ -1500,45 +1572,45 @@
 
     function openProfileModal(child) {
       const p = state.profiles[child];
-      openModal(`Kemaskini Profil & Saiz — ${child}`, `
+      openModal(`Update Profile & Sizes — ${child}`, `
         <form onsubmit="handleSaveProfile(event, '${child}')" class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold text-textMain mb-1">Sekolah</label>
+              <label class="block font-semibold text-textMain mb-1">School</label>
               <input id="pfSekolah" type="text" value="${escapeHtml(p.sekolah)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
             <div>
-              <label class="block font-semibold text-textMain mb-1">Darjah / Kelas</label>
+              <label class="block font-semibold text-textMain mb-1">Grade / Class</label>
               <input id="pfDarjah" type="text" value="${escapeHtml(p.darjah)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold text-textMain mb-1">Saiz Baju</label>
+              <label class="block font-semibold text-textMain mb-1">Uniform Size</label>
               <input id="pfBaju" type="text" value="${escapeHtml(p.bajuSekolah)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
             <div>
-              <label class="block font-semibold text-textMain mb-1">Seluar / Kain</label>
+              <label class="block font-semibold text-textMain mb-1">Pants / Skirt</label>
               <input id="pfKain" type="text" value="${escapeHtml(p.seluarKain)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-semibold text-textMain mb-1">Saiz Kasut</label>
+              <label class="block font-semibold text-textMain mb-1">Shoe Size</label>
               <input id="pfKasut" type="text" value="${escapeHtml(p.kasut)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
             <div>
-              <label class="block font-semibold text-textMain mb-1">Tudung / KAFA</label>
+              <label class="block font-semibold text-textMain mb-1">Hijab / KAFA</label>
               <input id="pfTudung" type="text" value="${escapeHtml(p.tudungKafa)}" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm" />
             </div>
           </div>
           <div>
-            <label class="block font-semibold text-textMain mb-1">Nota Sekolah / Alahan</label>
+            <label class="block font-semibold text-textMain mb-1">School Notes / Allergies</label>
             <textarea id="pfNota" rows="2" class="w-full px-3 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm">${escapeHtml(p.alahanNota)}</textarea>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft font-semibold text-textMuted hover:bg-cream">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-hannahBg text-hannahText font-semibold hover:opacity-90">Simpan Profil</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft font-semibold text-textMuted hover:bg-cream">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-hannahBg text-hannahText font-semibold hover:opacity-90">Save Profile</button>
           </div>
         </form>
       `);
@@ -1557,11 +1629,11 @@
       };
       closeModal();
       renderAll();
-      showToast(`Profil ${child} berjaya dikemas kini.`);
+      showToast(`${child}'s profile updated.`);
     }
 
     // =========================================================================
-    // 10. MODAL & EKSPORT CSV / JSON
+    // 10. MODAL & CSV / JSON EXPORT
     // =========================================================================
     function openModal(title, bodyHtml) {
       document.getElementById('modalTitle').textContent = title;
@@ -1579,23 +1651,24 @@
 
     function exportCSV() {
       const yd = getYearData();
-      const rows = [['Jenis', 'Anak', 'Kategori', 'Nama', 'Anggaran/Kadar (RM)', 'Sebenar/Terbayar (RM)', 'Status']];
+      const rows = [['Type', 'Child', 'Category', 'Name', 'Estimated/Rate (RM)', 'Actual/Paid (RM)', 'Status']];
       yd.checklist.forEach(i => {
-        rows.push(['Persiapan', i.child, i.category, i.name, i.estPrice, i.actualPrice, i.done ? 'Siap' : 'Belum']);
+        rows.push(['Prep', i.child, i.category, i.name, i.estPrice, i.actualPrice, i.done ? 'Done' : 'Pending']);
       });
       yd.fees.forEach(f => {
         const st = getFeeStats(f);
-        rows.push([`Yuran (${f.frequency})`, f.child, f.category, f.name, st.totalExpected, st.totalPaid, `${st.paidCount}/${st.totalCount} dibayar`]);
+        const freqLabel = f.frequency === 'tahunan' ? 'Annual' : 'Monthly';
+        rows.push([`Fee (${freqLabel})`, f.child, f.category, f.name, st.totalExpected, st.totalPaid, `${st.paidCount}/${st.totalCount} paid`]);
       });
       const csvContent = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `laporan-persekolahan-${state.currentYear}.csv`;
+      a.download = `school-tracker-report-${state.currentYear}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`Laporan CSV tahun ${state.currentYear} berjaya dieksport.`);
+      showToast(`CSV report for ${state.currentYear} exported.`);
     }
 
     function exportJSON() {
@@ -1603,10 +1676,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `sandaran-tracker-persekolahan-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `school-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Sandaran data JSON berjaya dimuat turun.');
+      showToast('JSON backup downloaded.');
     }
 
     function importJSON(event) {
@@ -1617,14 +1690,19 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (parsed && parsed.years && parsed.profiles) {
-            state = parsed;
+            normalizeSharedData(parsed);
+            state = {
+              ...state,
+              years: parsed.years,
+              profiles: parsed.profiles
+            };
             renderAll();
-            showToast('Data sandaran berjaya diimport!');
+            showToast('Backup data imported!');
           } else {
-            showToast('Format fail JSON tidak sah.', 'error');
+            showToast('Invalid JSON file format.', 'error');
           }
         } catch (err) {
-          showToast('Gagal membaca fail JSON.', 'error');
+          showToast('Failed to read JSON file.', 'error');
         }
       };
       reader.readAsText(file);
@@ -1632,7 +1710,7 @@
     }
 
     // =========================================================================
-    // 11. RENDER KESELURUHAN
+    // 11. FULL RENDER
     // =========================================================================
     function renderAll(shouldSync = true) {
       renderHeaderControls();
@@ -1650,9 +1728,9 @@
     window.addEventListener('DOMContentLoaded', () => renderAll(false));
   </script>
 
-  <!-- ===================== SIMPANAN AWAN FIREBASE v10 (GITHUB PAGES READY) ===================== -->
+  <!-- ===================== FIREBASE v10 CLOUD SYNC (GITHUB PAGES READY) ===================== -->
   <script type="module">
-    // Konfigurasi Firebase projek anda (atau boleh ditukar melalui UI Modal "Kod Keluarga")
+    // Your Firebase project configuration (can also be overridden via the "Family Code" modal)
     const firebaseConfig = {
       apiKey: "AIzaSyCmFpEPaOpO1C-T1X2WUeJcnPFISEtxFLY",
       authDomain: "school-tracker-ed098.firebaseapp.com",
@@ -1689,7 +1767,7 @@
           if (isConfigValid(parsed)) return parsed;
         }
       } catch (e) {
-        console.warn('Gagal membaca konfigurasi Firebase dari localStorage:', e);
+        console.warn('Failed to read Firebase config from localStorage:', e);
       }
       if (isConfigValid(firebaseConfig)) return firebaseConfig;
       return null;
@@ -1715,7 +1793,7 @@
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
       }
-      updateSyncUI('syncing', 'Menyegerak');
+      updateSyncUI('syncing', 'Syncing...');
 
       const docRef = doc(db, 'family_trackers', familyCode);
       unsubscribeSnapshot = onSnapshot(
@@ -1727,6 +1805,7 @@
               try {
                 const parsed = JSON.parse(data.payload);
                 if (parsed && parsed.years && parsed.profiles) {
+                  normalizeSharedData(parsed);
                   isApplyingRemote = true;
                   const availableYears = Object.keys(parsed.years).sort();
                   const nextYear = parsed.years[state.currentYear]
@@ -1742,17 +1821,17 @@
                   isApplyingRemote = false;
                 }
               } catch (err) {
-                console.error('Ralat memproses data Firestore:', err);
+                console.error('Error parsing Firestore data:', err);
               }
             }
           } else {
             saveStateToCloud(true);
           }
-          updateSyncUI('connected', 'Disambungkan');
+          updateSyncUI('connected', 'Connected');
         },
         (err) => {
-          console.error('Ralat onSnapshot:', err);
-          updateSyncUI('offline', 'Luar talian');
+          console.error('onSnapshot error:', err);
+          updateSyncUI('offline', 'Offline');
         }
       );
     }
@@ -1760,7 +1839,7 @@
     async function saveStateToCloud(force = false) {
       if (isApplyingRemote && !force) return;
       if (!db) return;
-      updateSyncUI('syncing', 'Menyegerak');
+      updateSyncUI('syncing', 'Syncing...');
       try {
         const sharedPayload = {
           years: state.years,
@@ -1771,10 +1850,10 @@
           updatedBy: state.currentRole,
           updatedAt: new Date().toISOString()
         }, { merge: true });
-        updateSyncUI('connected', 'Disambungkan');
+        updateSyncUI('connected', 'Connected');
       } catch (err) {
-        console.error('Ralat setDoc:', err);
-        updateSyncUI('offline', 'Luar talian');
+        console.error('setDoc error:', err);
+        updateSyncUI('offline', 'Offline');
       }
     }
 
@@ -1788,40 +1867,40 @@
 
     window.openCloudSyncModal = function() {
       const activeCfg = getActiveConfig();
-      const currentStatus = document.getElementById('syncStatusText')?.textContent || 'Luar talian';
+      const currentStatus = document.getElementById('syncStatusText')?.textContent || 'Offline';
       const savedRawCfg = localStorage.getItem(CUSTOM_FB_KEY) || '';
-      openModal('Tetapan Kod Keluarga & Firebase', `
+      openModal('Family Code & Firebase Settings', `
         <div class="space-y-4 text-xs">
           <div class="p-3.5 rounded-2xl ${activeCfg ? 'bg-hannahBg/50 border-[#BBD4C3] text-hannahText' : 'bg-butter/60 border-[#E5D399] text-butterText'} border">
-            <p class="font-bold">Status Semasa: ${escapeHtml(currentStatus)}</p>
+            <p class="font-bold">Current Status: ${escapeHtml(currentStatus)}</p>
             <p class="mt-1 leading-relaxed opacity-90">
               ${activeCfg
-                ? 'Firebase aktif! Masukkan <strong>Kod Keluarga</strong> yang sama pada peranti Faizal &amp; Hidayah untuk penyegerakan masa nyata.'
-                : 'Belum ada konfigurasi Firebase yang sah. Aplikasi berjalan dalam mod <strong>localStorage</strong>. Tampal JSON konfigurasi Firebase di bawah atau terus dalam kod <code>index.html</code>.'}
+                ? 'Firebase is active! Use the same <strong>Family Code</strong> on Faizal &amp; Hidayah\'s devices for realtime sync.'
+                : 'No valid Firebase config found. Running in <strong>localStorage</strong> mode. Paste Firebase JSON below or update <code>index.html</code>.'}
             </p>
           </div>
 
           <form onsubmit="window.handleSaveCloudSettings(event)" class="space-y-3">
             <div>
-              <label class="block font-semibold text-textMain mb-1">Kod Keluarga (Bilik Kongsi)</label>
+              <label class="block font-semibold text-textMain mb-1">Family Code (Shared Room)</label>
               <input id="familyCodeInput" type="text" required value="${escapeHtml(familyCode)}" placeholder="faizal-hidayah-2027"
                 class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-tealSoft" />
             </div>
 
             <div>
-              <label class="block font-semibold text-textMain mb-1">Konfigurasi Firebase (Pilihan UI — Format JSON)</label>
+              <label class="block font-semibold text-textMain mb-1">Firebase Config (Optional UI Override — JSON)</label>
               <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
                 class="w-full px-3.5 py-2 rounded-xl border border-borderSoft bg-cream/50 text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-tealSoft">${escapeHtml(savedRawCfg)}</textarea>
-              <p class="mt-1 text-[11px] text-textMuted">Biarkan kosong untuk guna konfigurasi Firebase lalai dalam <code>index.html</code>.</p>
+              <p class="mt-1 text-[11px] text-textMuted">Leave blank to use the default Firebase config in <code>index.html</code>.</p>
             </div>
 
             <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
               <button type="button" onclick="window.clearSavedFirebaseConfig()" class="px-3 py-2 rounded-xl bg-peach/50 text-peachText font-semibold hover:bg-peach">
-                Reset Config UI
+                Reset UI Config
               </button>
               <div class="flex gap-2">
-                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft font-semibold text-textMuted hover:bg-cream">Tutup</button>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText font-semibold hover:opacity-90">Simpan &amp; Sambung</button>
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-borderSoft font-semibold text-textMuted hover:bg-cream">Close</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-tealSoft text-tealText font-semibold hover:opacity-90">Save &amp; Connect</button>
               </div>
             </div>
           </form>
@@ -1835,7 +1914,7 @@
       const rawCfg = document.getElementById('firebaseConfigInput').value.trim();
 
       if (!code) {
-        showToast('Sila masukkan kod keluarga yang sah.', 'error');
+        showToast('Please enter a valid family code.', 'error');
         return;
       }
       familyCode = code;
@@ -1845,26 +1924,26 @@
         try {
           const parsed = JSON.parse(rawCfg);
           if (!isConfigValid(parsed)) {
-            showToast('JSON konfigurasi Firebase tidak lengkap.', 'error');
+            showToast('Incomplete Firebase JSON configuration.', 'error');
             return;
           }
           localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed, null, 2));
         } catch (err) {
-          showToast('Format JSON tidak sah.', 'error');
+          showToast('Invalid JSON format.', 'error');
           return;
         }
       }
 
       closeModal();
       await initFirebase();
-      showToast(`Kod Keluarga dikemas kini: ${familyCode}`);
+      showToast(`Family Code updated: ${familyCode}`);
     };
 
     window.clearSavedFirebaseConfig = async function() {
       localStorage.removeItem(CUSTOM_FB_KEY);
       closeModal();
       await initFirebase();
-      showToast('Konfigurasi UI telah ditetapkan semula.');
+      showToast('UI configuration reset.');
     };
 
     async function initFirebase() {
@@ -1876,7 +1955,7 @@
         }
         db = null;
         activeConfigKey = null;
-        updateSyncUI('offline', 'Luar talian (Belum setup Firebase)');
+        updateSyncUI('offline', 'Offline (Firebase not configured)');
         return;
       }
       try {
@@ -1898,8 +1977,8 @@
         activeConfigKey = cfgKey;
         subscribeToFamilyDoc();
       } catch (err) {
-        console.error('Gagal memulakan Firebase:', err);
-        updateSyncUI('offline', 'Luar talian');
+        console.error('Failed to initialize Firebase:', err);
+        updateSyncUI('offline', 'Offline');
       }
     }
 
